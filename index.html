@@ -146,6 +146,14 @@ const DATA={"STOPS":[["PUENTE DE FIERRO",19.6011,-99.0334,"PUENTE DE FIERRO"],["
 "S2220":[["HUEHUETOCA DORADO",1,[[10,"23:12"],[9,"23:15"],[8,"23:23"],[7,"23:27"],[6,"23:50"],[79,"15:55"],[80,"16:00"],[18,"16:09"],[17,"16:27"]]],["HUEHUETOCA MEXIQUENSE",3,[[18,"22:39"],[17,"22:57"]]],["ZUMPANGO",9,[[16,"22:46"],[30,"22:50"],[29,"22:55"],[28,"23:35"]]],["ECATEPEC - MELCHOR",12,[[73,"23:06"],[72,"23:11"],[71,"23:15"],[70,"23:20"],[62,"23:30"],[57,"23:35"],[56,"23:45"],[55,"23:55"],[54,"00:05"],[1,"00:10"],[53,"00:20"],[0,"00:35"],[63,"20:38"]]],["HUEHUETOCA WALMART",2,[[16,"16:35"],[15,"16:40"],[14,"16:45"],[13,"16:50"],[12,"17:10"],[11,"17:20"]]],["TLANEPANTLA - IZCALLI",14,[[27,"16:30"],[26,"16:35"],[25,"16:40"],[24,"16:50"],[23,"16:55"],[22,"17:00"],[21,"17:04"],[20,"17:08"],[19,"17:15"]]],["CUAUTITLAN IZCALLI",7,[[39,"12:20"],[40,"12:30"],[41,"12:35"],[42,"12:45"],[43,"12:50"],[44,"12:55"],[45,"13:00"],[46,"13:05"],[47,"13:10"]]],["BOSQUES DEL LAGO",8,[[48,"12:30"],[49,"12:40"],[50,"12:50"],[51,"12:50"],[52,"12:55"]]],["SANTA ELENA",11,[[64,"13:00"],[65,"13:03"],[66,"13:07"],[67,"13:10"],[68,"13:17"],[69,"13:20"]]],["TEPOJACO",null,[[31,"16:35"],[32,"16:38"],[33,"16:45"],[34,"16:53"],[35,"17:01"],[36,"17:05"],[37,"17:08"],[38,"17:18"]]]],
 "S2320":[["HUEHUETOCA DORADO",1,[[10,"00:12"],[9,"00:15"],[8,"00:23"],[7,"00:27"],[6,"00:50"],[79,"15:55"],[80,"16:00"],[18,"16:09"],[17,"16:27"]]],["HUEHUETOCA MEXIQUENSE",3,[[18,"23:39"],[17,"23:57"]]],["HUEHUETOCA WALMART",2,[[11,"00:15"],[16,"16:35"],[15,"16:40"],[14,"16:45"],[13,"16:50"],[12,"17:10"]]],["ZUMPANGO",9,[[16,"23:46"],[30,"23:50"],[29,"23:55"],[28,"00:36"],[82,"00:56"]]],["CUAUTITLAN IZCALLI",7,[[47,"23:55"],[46,"00:00"],[45,"00:05"],[44,"00:10"],[43,"00:15"],[42,"00:20"],[41,"00:30"],[40,"00:35"],[39,"00:45"]]],["ECATEPEC - TULTITLAN",null,[[83,"00:05"],[84,"00:05"],[85,"00:20"],[86,"00:25"],[87,"00:35"],[88,"00:05"],[1,"00:50"],[53,"01:00"],[0,"01:10"],[54,"11:15"],[55,"11:25"],[56,"11:35"],[57,"11:45"],[58,"11:50"],[59,"11:53"]]],["MELCHOR - TULTEPEC",15,[[73,"00:08"],[72,"00:13"],[71,"00:17"],[70,"00:22"],[89,"00:25"],[90,"00:28"],[62,"00:32"],[57,"00:37"],[56,"00:47"],[91,"00:55"],[55,"07:40"],[54,"07:45"],[1,"07:55"],[53,"08:05"],[0,"08:30"],[63,"20:38"],[92,"01:00"]]],["TLANEPANTLA - IZCALLI",14,[[26,"23:40"],[93,"23:47"],[25,"23:54"],[24,"00:07"],[23,"00:12"],[22,"00:17"],[21,"00:27"],[20,"00:37"],[19,"00:53"],[60,"01:15"],[27,"16:30"]]],["SANTA ELENA",11,[[64,"13:00"],[65,"13:03"],[66,"13:07"],[67,"13:10"],[68,"13:17"],[69,"13:20"]]],["TEPOJACO",null,[[31,"16:35"],[32,"16:38"],[33,"16:45"],[34,"16:53"],[35,"17:01"],[36,"17:05"],[37,"17:08"],[38,"17:18"]]]]}};
 
+// Rutas propuestas (mapa "PROYECTO RUTAS MELI 161226 piloto"): T1 = Entrada 06:00, T2 = Entrada 13:00, T3 = Entrada 22:00
+const PROP_MID="1p7iPaxBo8hbI2_YycrRfqYUfyucgPtM";
+const PROPS=[
+ ["NEXTLALPAN","#7cb342",["Nextlalpan","Zumpango","Teoloyucan"],[["3B SANTA INES",19.7021,-99.0811,"04:15","10:55","19:55","GASOLINERIA DE SANTA INES"],["AURRERA SANTA INES",19.7087,-99.074,"04:20","11:00","20:00","BODEGA AURRERA"],["SANTA ANA NEXTLALPAN",19.7397,-99.0802,"04:35","11:20","20:20","CENTRO DE NEXTLALPAN"],["CAPILLA SAN MARTIN Y PROF. ISIDRO GONZALEZ",19.7496,-99.1015,"04:47","11:28","20:28","FRENTE AL KIOSCO"],["GASOLINERIA ALAMOS",19.7504,-99.1314,"04:47","11:28","20:28",""],["DENTISTA NIÑOS HEROES",19.7504,-99.1627,"04:47","11:28","20:28",""],["SORIANA TEOLOYUCAN",19.7502,-99.1769,"04:47","11:28","20:28","SORIANA"],["GASOLINERIA G500",19.7428,-99.1788,"04:47","11:28","20:28",""],["ESCUELA BANCARIA",19.7347,-99.1842,"","","","ESCUELA BANCARIA"]],[[19.7021,-99.0811],[19.7244,-99.0563],[19.7269,-99.058],[19.7281,-99.0605],[19.7372,-99.072],[19.7441,-99.096],[19.7451,-99.0968],[19.7459,-99.0962],[19.7479,-99.1018],[19.7496,-99.1015],[19.7504,-99.1715],[19.7487,-99.176],[19.7502,-99.1769],[19.7482,-99.1763],[19.7471,-99.1777],[19.7456,-99.1772],[19.7347,-99.1842],[19.7282,-99.1869],[19.7145,-99.1951],[19.7072,-99.1927],[19.706,-99.1841],[19.7054,-99.1845]]],
+ ["ZUMPANGO - MELCHOR","#3949ab",["Zumpango","Melchor Ocampo","Cuautitlán"],[["TOWN CENTER ZUMPANGO",19.7882,-99.0558,"04:47","11:28","20:28","TOWN CENTER ZUMPANGO"],["TELMEX ZUMPANGO",19.798,-99.1042,"04:47","11:28","20:28","CENTRO DE ZUMPANGO"],["GASOLINERIA SERVIFACIL ZUMPANGO 2",19.8117,-99.1082,"04:47","11:28","20:28","GASOLINERIA"],["GASOLINERIA KAIZEN",19.7737,-99.1197,"04:47","11:28","20:28","GASOLINERIA"],["BOMBEROS ALAMOS",19.7257,-99.1387,"04:47","11:28","20:28","BOMBEROS"],["DEPORTIVO VISITACION",19.7179,-99.1391,"04:47","11:28","20:28","DEPORTIVO"],["AYUNTAMIENTO MELCHOR OCAMPO",19.7102,-99.1427,"04:47","11:28","20:28","AYUNTAMIENTO MELCHOR"],["COMEX MELCHOR",19.7004,-99.1439,"04:47","11:28","20:28","COMEX MELCHOR"],["MISCELANEA DON BENJA",19.6937,-99.1449,"04:47","11:28","20:28","TIENDA BENJA"],["HACIENDA CUAUTITLAN",19.6788,-99.1618,"04:47","11:28","20:28","ARCOS HACIENDA"],["3B SAN ROQUE",19.6856,-99.1751,"04:47","11:28","20:28","3B"],["SAN MATEO",19.7005,-99.1765,"04:47","11:28","20:28","ESQUINA TIENDA"]],[[19.7882,-99.0558],[19.798,-99.1042],[19.8117,-99.1082],[19.7737,-99.1197],[19.7337,-99.1379],[19.7172,-99.1389],[19.7102,-99.1427],[19.6937,-99.1449],[19.6897,-99.1484],[19.6774,-99.1521],[19.6782,-99.1606],[19.6799,-99.1655],[19.68,-99.1704],[19.6776,-99.1757],[19.6998,-99.175],[19.7014,-99.178],[19.7028,-99.1914],[19.7072,-99.1927],[19.7061,-99.184],[19.7049,-99.1842],[19.7053,-99.1846]]]
+];
+const PROP_T={E0600:3,E1300:4,E2200:5};
+
 {
 const SC01=[19.7057,-99.1845];
 const MID={E0600:"1kE--2XxLWY_m7s8SUCvtMWcbMcGU2sQ",E1300:"13s-qyPnox0CMd-xU88JynIGkdwwpJ-A",E1400:"1s83_6WtVnd77B7UbT-iAeJSmz41h0_8",E1830:"1Iopv0YgNZfAYRyr6o1gXF8IhlYpOWxo",E2200:"1kfkf6hLx_EL7xS85NQbo9IdNKddnJCU",S0520:"1xYWY0qYh9kuHWEbzL0nKfj5_XHDy3gs",S0620:"1Xt_ix3Ydy-UZRRSRwZz3wcAdqH5w-Ag",S1420:"1TlRB-3dzUUxEpCY-6mVnzuQgINtVgjM",S1550:"1esNP3OBhwrKdFPIfPxXsOxmapIDzjSQ",S2220:"1_luVIjBe1qa1j-n7MZEZbo6AUS9oVXE",S2320:"17zDfqK9VJ5TcmWBj_9fgsVt9pq7L6YA"};
@@ -165,11 +173,16 @@ const label=c=>SHIFTS.find(s=>s[0]===c)[1];
 
 function build(code){
  const T=min(code.slice(1,3)+":"+code.slice(3)),ent=code[0]==="E";
- return DATA.SH[code].map(([n,li,st],i)=>{
+ const chk=s=>{const c={};s.forEach(x=>x.t&&(c[x.t]=(c[x.t]||0)+1));s.forEach(x=>{if(!x.t||c[x.t]>=3)x.ok=false});return s};
+ const R=DATA.SH[code].map(([n,li,st],i)=>{
   n=n.replace("MEXIQUENCE","MEXIQUENSE");
-  const s=st.map(([k,t])=>{const[nm,la,lo,rf]=DATA.STOPS[k];const d=((ent?T-min(t):min(t)-T)%1440+1440)%1440;const N=nice(nm),Rf=nice(rf||"");return{n:N,la,lo,r:norm(Rf)===norm(N)?"":Rf,t,ok:d<=240}});
+  const s=chk(st.map(([k,t])=>{const[nm,la,lo,rf]=DATA.STOPS[k];const d=((ent?T-min(t):min(t)-T)%1440+1440)%1440;return{n:nice(nm),la,lo,r:nice(rf||""),t,ok:d<=240}}));
   return{i,key:n,n:nice(n),c:COL[n]||"#607d8b",m:MUN[n]||[],s,bad:s.filter(x=>!x.ok).length,line:li==null?null:DATA.LINES[li],ent};
  });
+ const ti=PROP_T[code];
+ if(ti)PROPS.forEach(([n,c,m,st,line])=>{const s=chk(st.map(x=>({n:nice(x[0]),la:x[1],lo:x[2],r:nice(x[6]||""),t:x[ti],ok:!!x[ti]})));
+  R.push({i:R.length,key:n,n:nice(n)+" (propuesta)",c,m,s,bad:s.filter(x=>!x.ok).length,line,ent:true,prop:true})});
+ return R;
 }
 
 // ---- estado ----
@@ -185,7 +198,7 @@ function showMap(ll,z){
 }
 function center(pts){const la=pts.map(p=>p[0]),lo=pts.map(p=>p[1]);const c=[(Math.min(...la)+Math.max(...la))/2,(Math.min(...lo)+Math.max(...lo))/2];const span=Math.max(Math.max(...la)-Math.min(...la),(Math.max(...lo)-Math.min(...lo))*.95);return{c,z:span>.25?10:span>.12?11:span>.06?12:13}}
 function drawAll(list){const pts=list.flatMap(r=>r.s.map(s=>[s.la,s.lo])).concat([SC01]);const{c,z}=center(pts);showMap(c,z)}
-function drawRoute(r){if(S.s!=null){const s=r.s[S.s];showMap([s.la,s.lo],16)}else{const{c,z}=center(r.s.map(s=>[s.la,s.lo]).concat([SC01]));showMap(c,z)}}
+function drawRoute(r){if(r.prop){const id=PROP_MID,pt=S.s!=null?[r.s[S.s].la,r.s[S.s].lo]:center(r.s.map(s=>[s.la,s.lo]).concat([SC01])).c,z=S.s!=null?16:12;const src=`https://www.google.com/maps/d/embed?mid=${id}&ll=${pt[0]},${pt[1]}&z=${z}`;if(src!==lastSrc){$("map").src=src;lastSrc=src}$("maplink").href=`https://www.google.com/maps/d/viewer?mid=${id}&ll=${pt[0]},${pt[1]}&z=${z}`;return}if(S.s!=null){const s=r.s[S.s];showMap([s.la,s.lo],16)}else{const{c,z}=center(r.s.map(s=>[s.la,s.lo]).concat([SC01]));showMap(c,z)}}
 const initMap=()=>{};
 // ---- pasos ----
 const P=$("panel");
@@ -214,7 +227,7 @@ function stepRoute(){
  P.innerHTML=`<h2>¿Qué ruta te queda?</h2><p class="meta">${label(S.code)} · filtra por municipio o usa tu ubicación.</p>
  <button class="locb" id="loc">📍 Buscar la parada más cercana a mí</button>
  <div class="chips"><button class="chip ${S.mun?"":"sel"}" data-m="">Todos</button>${muns.map(m=>`<button class="chip ${S.mun===m?"sel":""}" data-m="${esc(m)}">${esc(m)}</button>`).join("")}</div>
- <ul class="list">${vis.map(r=>`<li><button class="opt ${S.r===r.i?"sel":""}" data-r="${r.i}"><i class="bar" style="background:${r.c}"></i><span><b>${esc(r.n)}</b><small>${r.s.length} paradas · ${esc(r.m.join(", "))}</small></span>${r.bad?`<span class="tag">Horario por confirmar</span>`:""}</button></li>`).join("")}</ul>`;
+ <ul class="list">${vis.map(r=>`<li><button class="opt ${S.r===r.i?"sel":""}" data-r="${r.i}"><i class="bar" style="background:${r.c}"></i><span><b>${esc(r.n)}</b><small>${r.s.length} paradas · ${esc(r.m.join(", "))}</small></span>${r.prop?`<span class="tag" style="background:#e8eaf6;color:#283593">Propuesta</span>`:r.bad?`<span class="tag">Horario por confirmar</span>`:""}</button></li>`).join("")}</ul>`;
  P.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{S.mun=b.dataset.m||null;stepRoute();drawAll(S.R.filter(r=>!S.mun||r.m.includes(S.mun)))});
  P.querySelectorAll(".list .opt").forEach(b=>b.onclick=()=>pickRoute(+b.dataset.r));
  $("loc").onclick=locate;
@@ -228,8 +241,9 @@ function stepStop(){
  P.innerHTML=`<p class="meta" style="margin:0 0 4px"><i style="display:inline-block;width:12px;height:12px;border-radius:50%;background:${r.c}"></i> Ruta ${esc(r.n)} · ${label(S.code)}</p>
  <h2>¿En qué parada ${r.ent?"subes":"bajas"}?</h2><p class="meta">Toca tu parada en la lista o en el mapa.</p>
  ${nr?`<p class="info">La más cercana a ti es <b>${esc(r.s[nr.s].n)}</b>, a ${nr.d<1?Math.round(nr.d*1000)+" m":nr.d.toFixed(1)+" km"} en línea recta.</p>`:""}
- ${r.bad?`<p class="warn">Algunos horarios de esta ruta no coinciden con el turno y están por confirmar. Aun así puedes registrarte: nos ayuda a ajustarlos.</p>`:""}
- <ul class="list" style="--c:${r.c}">${r.s.map((s,j)=>`<li><button class="opt ${S.s===j?"sel":""}" data-s="${j}"><span class="n">${j+1}</span><span><span class="${s.ok?"tm":"q"}">${s.ok?ampm(s.t):"Hora por confirmar"}</span><b>${esc(s.n)}</b>${s.r?`<small>Referencia: ${esc(s.r)}</small>`:""}</span></button></li>`).join("")}</ul>`;
+${r.prop?`<p class="info"><b>Ruta propuesta:</b> todavía no opera. Si te registras en una parada nos ayudas a saber cuántas personas la usarían; te avisaremos si se aprueba.</p>`:""}
+ ${r.bad&&!r.prop?`<p class="warn">Algunos horarios de esta ruta no coinciden con el turno y están por confirmar. Aun así puedes registrarte: nos ayuda a ajustarlos.</p>`:""}
+ <ul class="list" style="--c:${r.c}">${r.s.map((s,j)=>`<li><button class="opt ${S.s===j?"sel":""}" data-s="${j}"><span class="n">${j+1}</span><span><span class="${s.ok?"tm":"q"}">${s.ok?(r.prop?"Aprox. ":"")+ampm(s.t):"Hora por confirmar"}</span><b>${esc(s.n)}</b>${s.r?`<small>Referencia: ${esc(s.r)}</small>`:""}</span></button></li>`).join("")}</ul>`;
  P.querySelectorAll(".opt").forEach(b=>b.onclick=()=>pickStop(+b.dataset.s));
  foot("Continuar con mis datos",S.s!=null,()=>go(4));
  drawRoute(r);
@@ -266,13 +280,13 @@ async function submit(){
   for(const[k,e]of Object.entries(GFORM.entries))if(rec[k]!=null&&rec[k]!=="")body.append(e,String(rec[k]));
   try{await fetch(GFORM.action,{method:"POST",mode:"no-cors",body});sent=true}catch(x){err="No hay conexión. Revisa tus datos móviles e intenta de nuevo."}}
  if(on&&!sent){btn.disabled=false;btn.textContent="Registrarme en esta parada";P.insertAdjacentHTML("afterbegin",`<p class="warn">${err}</p>`);return}
- S.rec={...rec,sent};store.set("sc01-ultimo",S.rec);go(5);
+ if(r.prop)rec.ruta=r.n;S.rec={...rec,sent,prop:!!r.prop};store.set("sc01-ultimo",S.rec);go(5);
 }
 
 function stepFicha(){
  const x=S.rec;
  P.innerHTML=`${x.sent?`<p class="ok">✓ ¡Listo, ${esc(x.nombre.split(" ")[0])}! Tu registro quedó guardado.</p>`:`<p class="warn">Modo prueba: este registro no se guardó porque la página aún no está conectada a la hoja de registros.</p>`}
- <div class="ficha"><div class="hd"><small>Ficha de abordaje · Folio ${esc(x.folio)}</small><b>Ruta ${esc(x.ruta)}</b></div>
+ ${x.prop?`<p class="info">Te registraste en una <b>ruta propuesta</b>. Todavía no opera: te avisaremos al ${esc(x.tel)} si se aprueba y con qué horario.</p>`:""}<div class="ficha"><div class="hd"><small>${x.prop?"Registro de interés":"Ficha de abordaje"} · Folio ${esc(x.folio)}</small><b>Ruta ${esc(x.ruta)}</b></div>
  <div class="bd"><div><small style="color:var(--mute);font-weight:700">${x.turno.startsWith("Entrada")?"Sube a las":"Sale de "+CENTRO+" · bajas en tu parada"}</small><div class="big">${x.hora==="por confirmar"?"Por confirmar":ampm(x.hora)}</div></div>
  <div class="kv"><small>Parada</small>${esc(x.parada)}${x.ref?`<br><span style="color:var(--mute)">Referencia: ${esc(x.ref)}</span>`:""}</div>
  <div class="row2"><div class="kv"><small>Turno</small>${esc(x.turno)}</div><div class="kv"><small>Desde</small>${esc(x.inicio.split("-").reverse().join("/"))}</div></div>
