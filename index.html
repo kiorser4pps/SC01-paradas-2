@@ -128,7 +128,7 @@ form input:focus{border-color:var(--b);outline:none;box-shadow:0 0 0 3px #2d3277
 // ==== CONFIGURACIÓN ====
 // Reemplaza la línea de abajo por la que te da el script "Configurar-formulario.gs" (función configurarTodo).
 // Mientras action esté vacío, la página funciona en modo prueba y no guarda registros.
-const GFORM={"action":"","entries":{}};
+const GFORM={"action":"https://docs.google.com/forms/d/e/1FAIpQLSefzYg9YOKqOvSrNAavMfBEsFR7X3JuKCXi7bJE9vvoEuK8kA/formResponse","entries":{"nombre":"entry.583030605","empleado":"entry.410751776","tel":"entry.1872465949","turno":"entry.1912961552","ruta":"entry.72920642","parada":"entry.930253455","hora":"entry.2128812091","ref":"entry.175212386","inicio":"entry.309538296","folio":"entry.963426785","coords":"entry.1935054910","dist":"entry.1802252272"}};
 const CENTRO="SC01";
 // =======================
 
@@ -234,7 +234,7 @@ function stepStop(){
  foot("Continuar con mis datos",S.s!=null,()=>go(4));
  drawRoute(r);
 }
-function pickStop(j){S.s=j;stepStop()}
+function pickStop(j){S.s=j;const y=scrollY;stepStop();if(innerWidth<900){scrollTo(0,y);requestAnimationFrame(()=>scrollTo({top:0,behavior:"smooth"}))}}
 
 function stepForm(){
  const r=S.R[S.r],s=r.s[S.s],f=S.form;
