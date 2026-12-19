@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffe600">
+<title>Transporte de personal · SC01</title>
+<meta name="description" content="Elige tu turno, tu ruta y tu punto de abordaje para el transporte de personal a SC01 y regístrate en un minuto.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--ink:#1a1a1a;--mute:#5f6368;--line:#e6e6e6;--card:#f5f5f3;--y:#ffe600;--b:#2d3277;--acc:#3483fa;--warn:#fff3e0;--ok:#e8f5e9}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 Figtree,system-ui,sans-serif}
+a{color:var(--acc)}button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* portada */
+#home{min-height:100svh;background:var(--y);display:flex;flex-direction:column;justify-content:flex-end;padding:calc(24px + env(safe-area-inset-top)) 20px calc(28px + env(safe-area-inset-bottom))}
+#home .badge{position:absolute;top:calc(18px + env(safe-area-inset-top));left:20px;background:#fff;border-radius:999px;padding:8px 14px;font-weight:800;font-size:14px;color:var(--b)}
+#home svg{width:min(100%,520px);margin:0 auto 18px;display:block}
+#home h1{font-size:clamp(34px,9vw,52px);line-height:1.02;margin:0 0 10px;color:var(--b);max-width:640px}
+#home p{font-size:17px;margin:0 0 22px;max-width:560px}
+.go{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;max-width:420px;height:58px;border:0;border-radius:999px;background:var(--b);color:#fff;font-weight:800;font-size:18px;padding:0 8px 0 24px;cursor:pointer}
+.go i{width:44px;height:44px;border-radius:50%;background:var(--y);color:var(--b);display:grid;place-items:center;font-style:normal;font-size:22px}
+#home small{display:block;margin-top:12px;color:#1a1a1acc}
+@media(min-width:900px){#home{justify-content:center;padding-inline:8vw}#home svg{position:absolute;right:5vw;top:50%;transform:translateY(-50%);width:44vw;margin:0}}
+</style>
+</head>
+<body>
+
+<section id="home">
+  <span class="badge">SC01 · Transporte de personal</span>
+  <svg viewBox="0 0 520 220" aria-hidden="true"><rect x="20" y="40" width="440" height="130" rx="34" fill="#fff"/><rect x="380" y="40" width="80" height="80" rx="24" fill="#2d3277"/><rect x="60" y="64" width="64" height="44" rx="10" fill="#cfd8ff"/><rect x="140" y="64" width="64" height="44" rx="10" fill="#cfd8ff"/><rect x="220" y="64" width="64" height="44" rx="10" fill="#cfd8ff"/><rect x="300" y="64" width="64" height="44" rx="10" fill="#cfd8ff"/><rect x="20" y="128" width="440" height="14" fill="#2d3277"/><circle cx="110" cy="172" r="28" fill="#1a1a1a"/><circle cx="110" cy="172" r="11" fill="#bbb"/><circle cx="370" cy="172" r="28" fill="#1a1a1a"/><circle cx="370" cy="172" r="11" fill="#bbb"/><path d="M462 100h30a8 8 0 0 1 8 8v40" stroke="#2d3277" stroke-width="8" fill="none" stroke-linecap="round"/><circle cx="500" cy="190" r="14" fill="#2d3277"/><circle cx="500" cy="190" r="6" fill="#ffe600"/></svg>
+  <h1>Elige dónde subes al transporte</h1>
+  <p>Encuentra la ruta y la parada que te quedan, regístrate en un minuto y guarda tu ficha con la hora exacta de abordaje.</p>
+  <button class="go" id="start">Comenzar <i>→</i></button>
+  <small>Tu registro nos ayuda a planear camiones y paradas reales.</small>
+</section>
+
+<style>
+#app{display:none}
+#app.on{display:block}
+.top{position:sticky;top:0;z-index:1000;background:var(--bg);border-bottom:1px solid var(--line);padding:calc(8px + env(safe-area-inset-top)) 12px 8px;display:flex;align-items:center;gap:10px}
+.back{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:20px}
+.steps{flex:1;display:flex;gap:6px;align-items:center;list-style:none;margin:0;padding:0;font-size:13px;font-weight:700;color:var(--mute)}
+.steps li{flex:1;display:flex;flex-direction:column;gap:4px}
+.steps li::before{content:"";height:5px;border-radius:3px;background:var(--line)}
+.steps li.on{color:var(--ink)}.steps li.on::before,.steps li.done::before{background:var(--b)}
+@media(max-width:420px){.steps li span{display:none}.steps li.on span{display:inline}}
+.layout{display:grid;grid-template-columns:minmax(0,1fr)}
+#mapwrap{height:38vh;min-height:240px;position:relative}
+#mapwrap.off{display:none}
+#map{position:absolute;inset:0;width:100%;height:100%;border:0;background:#e9e6df}
+#maplink{position:absolute;left:8px;bottom:8px;background:#fff;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700;box-shadow:0 1px 6px #0003;text-decoration:none}
+#panel{padding:18px 16px calc(110px + env(safe-area-inset-bottom))}
+@media(min-width:900px){
+ .layout{grid-template-columns:460px minmax(0,1fr);height:calc(100vh - 62px)}
+ #panel{order:1;overflow:auto;padding:22px 24px 120px}
+ #mapwrap,#mapwrap.off{order:2;display:block;height:auto}
+ .foot{width:460px!important}
+}
+.sc01{background:#ffe600;border:4px solid #2d3277;border-radius:50%;font:800 11px Figtree,sans-serif;color:#2d3277;display:grid!important;place-items:center}
+.me{background:#3483fa;border:3px solid #fff;border-radius:50%;box-shadow:0 0 0 7px #3483fa44}
+.num{background:none;border:0}.num b{width:30px;height:30px;color:#fff;border:2px solid #fff;border-radius:50%;font:800 13px Figtree,sans-serif;display:grid;place-items:center;box-shadow:0 1px 4px #0006}
+.num.on b{transform:scale(1.25)}
+</style>
+<div id="app">
+  <div class="top">
+    <button class="back" id="back" aria-label="Regresar">←</button>
+    <ol class="steps" id="steps"><li><span>Turno</span></li><li><span>Ruta</span></li><li><span>Parada</span></li><li><span>Tus datos</span></li><li><span>Ficha</span></li></ol>
+  </div>
+  <div class="layout">
+    <div id="mapwrap"><iframe id="map" title="Mapa de rutas" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe><a id="maplink" target="_blank" rel="noopener">Abrir mapa completo</a></div>
+    <main id="panel" aria-live="polite"></main>
+  </div>
+</div>
+
+<style>
+h2{font-size:clamp(26px,6vw,32px);line-height:1.08;margin:0 0 6px}
+.meta{color:var(--mute);margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opt{width:100%;text-align:left;padding:14px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;min-height:64px;display:flex;gap:12px;align-items:center}
+.opt b{display:block;font-size:16px;line-height:1.2}
+.opt small{color:var(--mute);font-size:14px}
+.opt.sel{border-color:var(--b);box-shadow:inset 0 0 0 1.5px var(--b);background:#f3f4ff}
+.opt .bar{flex:none;width:8px;align-self:stretch;border-radius:4px}
+.list{display:grid;gap:10px;list-style:none;margin:0;padding:0}
+.tag{flex:none;margin-left:auto;font-size:12px;font-weight:700;background:var(--warn);color:#a04500;border-radius:999px;padding:3px 8px}
+.chips{display:flex;gap:8px;overflow-x:auto;margin:0 -16px 14px;padding:0 16px 4px}
+.chip{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;font-weight:700;font-size:14px}
+.chip.sel{background:var(--b);border-color:var(--b);color:#fff}
+.sub{font-size:13px;font-weight:800;color:var(--mute);margin:18px 0 8px}
+.locb{width:100%;min-height:52px;border-radius:14px;border:0;background:#e8f1fe;color:#1b4fae;font-weight:800;cursor:pointer;margin-bottom:14px}
+.n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--c);color:#fff;font-weight:800;display:grid;place-items:center;font-size:14px}
+.tm{font-weight:800;font-size:18px}
+.q{color:#a04500;font-size:14px;font-weight:700}
+.warn{background:var(--warn);border-radius:12px;padding:12px 14px;margin:0 0 14px;font-size:15px}
+.info{background:#e8f1fe;border-radius:12px;padding:12px 14px;margin:0 0 14px;font-size:15px}
+.foot{position:fixed;z-index:1001;left:0;bottom:0;width:100%;background:var(--bg);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.cta{width:100%;height:54px;border:0;border-radius:999px;background:var(--b);color:#fff;font-weight:800;font-size:17px;cursor:pointer}
+.cta:disabled{background:#c7c9d9;cursor:not-allowed}
+form label{display:block;font-weight:700;margin:0 0 6px}
+form .f{margin-bottom:16px}
+form input[type=text],form input[type=tel],form input[type=date],form select{width:100%;height:52px;border-radius:12px;border:1.5px solid #cfcfcf;padding:0 14px;font-size:16px;background:var(--bg)}
+form input:focus{border-color:var(--b);outline:none;box-shadow:0 0 0 3px #2d327733}
+.hint{font-size:13px;color:var(--mute);margin-top:4px}
+.err{font-size:14px;color:#c62828;margin-top:4px;display:none}
+.f.bad .err{display:block}.f.bad input{border-color:#c62828}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400!important;font-size:15px}
+.check input{width:24px;height:24px;flex:none;margin:0}
+.ficha{border-radius:20px;overflow:hidden;border:1.5px solid var(--line);margin-bottom:16px}
+.ficha .hd{background:var(--y);padding:16px 18px}
+.ficha .hd b{display:block;font-size:22px;color:var(--b);line-height:1.1}
+.ficha .bd{padding:16px 18px;display:grid;gap:12px}
+.ficha .big{font-size:40px;font-weight:800;line-height:1}
+.kv small{display:block;color:var(--mute);font-size:13px;font-weight:700}
+.kv{font-size:17px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.btns{display:grid;gap:10px}
+.btn2{min-height:50px;border-radius:999px;border:1.5px solid var(--b);background:var(--bg);color:var(--b);font-weight:800;cursor:pointer}
+.ok{background:var(--ok);border-radius:12px;padding:12px 14px;margin:0 0 14px}
+</style>
+
+<script>
+// ==== CONFIGURACIÓN ====
+// Reemplaza la línea de abajo por la que te da el script "Configurar-formulario.gs" (función configurarTodo).
+// Mientras action esté vacío, la página funciona en modo prueba y no guarda registros.
+const GFORM={"action":"","entries":{}};
+const CENTRO="SC01";
+// =======================
+
+const DATA={"STOPS":[["PUENTE DE FIERRO",19.6011,-99.0334,"PUENTE DE FIERRO"],["EJE 8 (FARMACIAS DEL AHORRO)",19.6318,-99.0907,"FARMACIAS DEL AHORRO"],["EJE 8 (REFACCIONARIA CALIFORNIA)",19.6443,-99.0869,"REFACCIONARIA CALIFORNIA"],["EL MEXIQUENSE",19.6452,-99.0972,"EL MEXIQUENSE"],["COSMOPOL PTE PEATONAL",19.6312,-99.124,"COSMOPOL (PTE PEATONAL)"],["FIESTA INN PERINORTE",19.6087,-99.1896,"FIESTA INN PERINORTE"],["GLORIETA ZAPOTECAS",19.8815,-99.2022,"GLORIETA"],["AURRERA AZTECAS",19.8874,-99.2044,"AURRERA"],["OXXO CITARA (PARADA AUTOBUSES)",19.8835,-99.2129,"OXXO CITARA"],["AURRERA CITARA (EN FRENTE)",19.8704,-99.2189,"AURRERA"],["GASOLINERIA HUEHUETOCA",19.8603,-99.2137,"GASOLINERIA"],["WALMART (PUESTO DE TORTAS)",19.8422,-99.2398,"WALMART (PUESTOS DE TORTAS)"],["OXXO PORTAL DEL SOL",19.8216,-99.2088,"OXXO PORTAL DEL SOL"],["PARADERO CARRETERA TEOLOYUCAN",19.7605,-99.1786,"PARADERO CARRETERA TEOLOYUCAN"],["SORIANA TEOLOYUCAN",19.7498,-99.1763,"SORIANA TEOLOYUCAN"],["GASOLINERIA G500 TEOLOYUCAN",19.7427,-99.1788,"GASOLINERIA G500 TEOLOYUCAN"],["ESCUELA BANCARIA",19.7346,-99.1842,"ESCUELA BANCARIA"],["PUENTE MEXIQUENSE (ABAJO)",19.8201,-99.2052,"PUENTE MEXIQUENSE"],["ITALI PIZZA",19.7714,-99.2015,"ITALI PIZZA"],["DEPORTIVO STA CECILIA",19.5566,-99.1815,"DEPORTIVO STA CECILIA"],["CINEMEX (PARADERO)",19.5566,-99.1933,"CINEMEX PARADERO"],["SUBURBANO SAN RAFAEL (PARADA AUTOBUS)",19.5655,-99.1942,"SUBURBANO SAN RAFAEL"],["LA BLANCA (MOBIL)",19.5725,-99.1955,"MOBIL"],["BARRIENTOS (PTE PEATONAL)",19.5834,-99.1943,"PUENTE PEATONAL"],["SORIANA MERCADO ALAMEDAS (POSTE)",19.5965,-99.1833,"SORIANA ALAMEDAS POSTE"],["TEPALCAPA",19.624,-99.1851,"SEMAFORO"],["KOBLENZ",19.6517,-99.1967,"KOBLENZ"],["PLAZA SAN MARCOS",19.6694,-99.1997,"PLAZA SAN MARCOS"],["SANIMEX ZUMPANGO",19.798,-99.1042,""],["SORIANA TEOLOYUCAN",19.7504,-99.1768,"SORIANA"],["GASOLINERIA G500",19.743,-99.1787,"GASOLINERIA G500"],["COPPEL SALUD SAN FRANCISCO",19.6493,-99.2623,"COPPEL"],["SAN FRANCISCO PUESTO DE COMIDA",19.6537,-99.2532,"PUESTO DE COMIDA"],["MINI SUPER EN FRENTE",19.6637,-99.246,"PUESTO DE COMIDA"],["FARMACIA ARIO",19.6731,-99.2319,"FARMACIA"],["IZCALLI WHEELS",19.6877,-99.226,"IZCALLI WHEELS"],["PLAZA LAS HACIENDAS (POCKETS)",19.6872,-99.2148,"POCKETS"],["TAQUERIA PUENTE PEATONAL",19.686,-99.206,"POCKETS"],["FES CUAUTITLAN",19.6948,-99.1888,"FES CUAUTITLAN"],["OXXO SANTA MARIA",19.6872,-99.2516,"OXXO SANTA MARIA"],["EL ROSARIO CUAUTITLAN IZCALLI (OXXO)",19.6807,-99.2575,"OXXO SANTA MARIA"],["SAN PABLO DE LOS GALLOS (AUTOLAVADO)",19.6756,-99.2448,"AUTOLAVADO"],["LAS LINAJAS",19.6735,-99.2343,"LITTLE CHICKEN"],["REFACCIONARIA CALIFORNIA",19.6728,-99.2292,"REFACCIONARIA CALIFORNIA"],["COPPEL SAN ANTONIO",19.6707,-99.2238,"COPPEL"],["ARCOS DE LA HACIENDA",19.6702,-99.2063,"ARCOS DE LA HACIENDA"],["GASOLINERIA SHELL",19.6691,-99.1983,"GASOLINERIA"],["PINTURAS SAYER (AV 20 DE NOV)",19.675,-99.1825,"PINTURAS SAYER"],["ONE STOP BOSQUES",19.611,-99.2428,"ONE STOP BOSQUES"],["REFACCIONARIA AUTOZONE",19.6281,-99.2329,"AUTOZONE"],["WALMART AV PASEOS DEL BOSQUE",19.6394,-99.2243,"WALMART"],["DIF CUAUTITLAN IZCALLI",19.6489,-99.2213,"DIF"],["CATEDRAL DE SANTA MARIA",19.6455,-99.2139,"CATEDRAL DE SANTA MARIA"],["MEXIBUS DIF",19.6142,-99.0612,"MEXIBUS DIF"],["MEGA COACALCO",19.6364,-99.112,"MEGA SORIANA"],["SORIANA TULTEPEC",19.6539,-99.1195,"MODULO DE POLICIAS"],["PASEOS DE TULTEPEC",19.6628,-99.1296,"PASEOS DE TULTEPEC"],["OXXO URBAN",19.674,-99.1306,"OXXO"],["GASOLINERIA RED ENERGY",19.6795,-99.1439,"GASOLINERIA"],["PLAZA CENTELLA MCDONALDS",19.6781,-99.149,"MC DONALDS BAHIA"],["ELEKTRA TENAYUCA",19.533,-99.1675,"ELEKTRA TENAYUCA"],["ARCO DE TULTITLAN (PARADA DE AUTOBUS)",19.6434,-99.1845,"PARADA DE AUTOBUS"],["GASOLINERIA RED ENERGY",19.6794,-99.1438,"GASOLINERIA RED ENERGY"],["PLAZA CENTELLA (MCDONALD'S, BAHIA)",19.678,-99.1493,"BAHIA MCDONALD'S"],["ESTACION DE GAS SANTA ELENA",19.6764,-99.1542,"SANTA ELENA"],["RADIADORES AUTOCLIMAS",19.6736,-99.1629,"RADIADORES"],["AMADO NERVO",19.6668,-99.1697,"ESQUINA"],["PUENTE PEATONAL",19.6675,-99.1759,"SUBURBANO DE CUAUTITLAN"],["3B SAN ROQUE",19.6856,-99.1751,"3B SAN ROQUE"],["HOTEL LAS VIAS",19.696,-99.175,"HOTEL LAS VIAS"],["CECINA YECAPIXTLA",19.6953,-99.1445,"CECINA YECAPIXTLA"],["DIF MELCHOR OCAMPO",19.7014,-99.1435,"DIF MELCHOR OCAMPO"],["GASOLINERIA HOMBRES ILUSTRES",19.7101,-99.1423,"GASOLINERIA"],["TIENDA COMEX VISITACION",19.7161,-99.1393,"COMEX"],["ARCO DE COYOTEPEC",19.7906,-99.2025,"ARCO COYOTEPEC"],["TAQUERIA LOS CHINOS",19.7856,-99.2007,"TAQUERIA LOS CHINOS"],["CALLEJON BUENAVISTA",19.7791,-99.2011,"CALLEJON BUENAVISTA"],["PAPELERIA JORGE",19.7641,-99.1946,"PAPELERIA JORGE"],["CLINICA DEL NIÑO JESUS",19.7518,-99.1865,"CLINICA DEL NIÑO JESUS"],["OXXO PUENTE GRANDE",19.7142,-99.1948,"OXXO"],["TORTILLERIA SAN JOSE",19.7274,-99.1977,"TORTILLERIA"],["FARMACIA ARIO",19.6732,-99.2319,"FARMACIA"],["TOWN CENTER ZUMPANGO",19.7881,-99.0555,""],["PALACIO MUNICIPAL TULTITLAN",19.6475,-99.1692,"PALACIO MUNICIPAL"],["ZONA DE BANCOS BANBAJIO",19.6488,-99.1653,"BANBAJIO"],["LA BANDERA",19.6223,-99.1631,"LA BANDERA"],["MEXIBUS FUENTES DEL VALLE",19.628,-99.1401,"MEXIBUS"],["COSMOPOL",19.6308,-99.1242,"PTE PEATONAL"],["CANOSAS",19.6358,-99.1067,"PTE PEATONAL"],["ALBORADA",19.689,-99.1486,"ENTRADA ALBORADA"],["ARCOS DE SANTA ELENA",19.6764,-99.1533,"ARCOS DE SANTA ELENA"],["TIENDA 3B AV TOLUCA",19.6623,-99.1171,"TIENDAS 3B"],["UCTM CALLE 12 PRIMER CIRCUITO",19.661,-99.1098,"TIENDAS 3B"],["LA FORD",19.6444,-99.1955,"LA FORD"]],
+"LINES":[[[19.6011,-99.0334],[19.6007,-99.036],[19.5985,-99.0369],[19.6124,-99.0601],[19.6167,-99.0647],[19.631,-99.0894],[19.6443,-99.0869],[19.6452,-99.0972],[19.635,-99.0994],[19.6362,-99.1111],[19.6312,-99.124],[19.6256,-99.1509],[19.6189,-99.1759],[19.6163,-99.1799],[19.6,-99.1836],[19.5951,-99.1833],[19.5926,-99.1872],[19.5939,-99.1875],[19.5957,-99.1899],[19.6005,-99.1869],[19.6219,-99.1923],[19.6856,-99.2024],[19.6854,-99.1987],[19.6876,-99.198],[19.6892,-99.196],[19.6885,-99.1868],[19.7028,-99.1913],[19.7028,-99.187],[19.7064,-99.1864],[19.7051,-99.1846]],[[19.8815,-99.2023],[19.8875,-99.2045],[19.888,-99.2111],[19.8701,-99.2189],[19.8631,-99.2164],[19.8615,-99.2142],[19.8578,-99.2129],[19.8531,-99.2141],[19.8392,-99.2058],[19.8195,-99.2038],[19.7999,-99.1796],[19.7677,-99.1798],[19.7486,-99.176],[19.7474,-99.1783],[19.7391,-99.1803],[19.7349,-99.184],[19.7227,-99.1902],[19.7215,-99.1892],[19.7194,-99.1902],[19.7136,-99.1902],[19.7081,-99.1929],[19.7071,-99.1926],[19.7061,-99.1842],[19.7055,-99.1845]],[[19.8423,-99.2393],[19.8408,-99.2395],[19.8263,-99.2485],[19.8214,-99.2448],[19.8197,-99.2393],[19.8238,-99.2321],[19.8226,-99.2107],[19.7989,-99.1795],[19.7667,-99.1814],[19.7586,-99.1774],[19.7486,-99.176],[19.7291,-99.1838],[19.7148,-99.1954],[19.7072,-99.1927],[19.7057,-99.1845]],[[19.8201,-99.2052],[19.808,-99.2039],[19.7962,-99.2044],[19.7874,-99.2014],[19.7872,-99.2006],[19.7832,-99.2005],[19.7806,-99.2016],[19.7786,-99.201],[19.756,-99.2013],[19.7394,-99.1987],[19.7216,-99.1973],[19.7071,-99.1926],[19.7061,-99.1841],[19.7054,-99.1845]],[[19.533,-99.1675],[19.5353,-99.1685],[19.5456,-99.1687],[19.5455,-99.1699],[19.5481,-99.1711],[19.5485,-99.1702],[19.5508,-99.1749],[19.558,-99.1839],[19.558,-99.193],[19.5541,-99.1938],[19.5579,-99.1931],[19.5612,-99.1948],[19.5696,-99.1943],[19.5751,-99.1967],[19.5767,-99.1966],[19.5801,-99.194],[19.5856,-99.1948],[19.5872,-99.1942],[19.5926,-99.1872],[19.5937,-99.1836],[19.6,-99.1836],[19.6061,-99.1822],[19.5986,-99.1837],[19.594,-99.1838],[19.593,-99.1872],[19.5957,-99.1899],[19.6005,-99.1869],[19.6434,-99.1845],[19.6628,-99.1818],[19.6671,-99.184],[19.6733,-99.1837],[19.6745,-99.1834],[19.6747,-99.1825],[19.7073,-99.1927],[19.7056,-99.1845]],[[19.798,-99.1042],[19.8123,-99.1084],[19.8145,-99.112],[19.8117,-99.1304],[19.8064,-99.1416],[19.8003,-99.1713],[19.799,-99.1753],[19.7969,-99.1783],[19.7968,-99.1799],[19.7707,-99.18],[19.7485,-99.1762],[19.7471,-99.1777],[19.7447,-99.1776],[19.7346,-99.1842],[19.7228,-99.1902],[19.7215,-99.1893],[19.7196,-99.1902],[19.7135,-99.1902],[19.7084,-99.1931],[19.7072,-99.1927],[19.7061,-99.1841],[19.7053,-99.1846]],[[19.6493,-99.2623],[19.6516,-99.255],[19.6558,-99.2506],[19.6584,-99.2535],[19.6731,-99.2319],[19.6877,-99.226],[19.686,-99.206],[19.6948,-99.1888],[19.7056,-99.1845]],[[19.6872,-99.2516],[19.6843,-99.2551],[19.6807,-99.2575],[19.6776,-99.2558],[19.6772,-99.2519],[19.6755,-99.2473],[19.6757,-99.2447],[19.6736,-99.2363],[19.6726,-99.2279],[19.6702,-99.223],[19.6693,-99.2185],[19.6702,-99.2113],[19.6701,-99.2019],[19.6677,-99.192],[19.6691,-99.1907],[19.6702,-99.186],[19.6729,-99.1837],[19.6745,-99.1834],[19.6747,-99.1825],[19.7072,-99.1927],[19.7057,-99.1845]],[[19.6109,-99.2428],[19.6217,-99.2358],[19.6233,-99.2374],[19.6283,-99.2366],[19.6281,-99.2331],[19.6291,-99.2304],[19.6362,-99.227],[19.6427,-99.2212],[19.643,-99.2242],[19.6456,-99.2254],[19.6473,-99.2245],[19.6531,-99.2165],[19.6494,-99.2153],[19.6495,-99.2146],[19.6455,-99.2141],[19.6482,-99.2143],[19.6489,-99.2088],[19.6584,-99.2101],[19.6586,-99.2095],[19.6579,-99.2027],[19.6544,-99.1978],[19.6551,-99.1961],[19.657,-99.1976],[19.7014,-99.2049],[19.7011,-99.2026],[19.7029,-99.2021],[19.7021,-99.1986],[19.7031,-99.1983],[19.7028,-99.187],[19.7064,-99.1864],[19.7061,-99.184],[19.705,-99.1846]],[[19.798,-99.1042],[19.7998,-99.1028],[19.8004,-99.1034],[19.798,-99.1042],[19.8123,-99.1084],[19.8145,-99.112],[19.8117,-99.1304],[19.8064,-99.1416],[19.8034,-99.1574],[19.8023,-99.1605],[19.801,-99.1605],[19.8009,-99.1613],[19.801,-99.1605],[19.8023,-99.1606],[19.8023,-99.1627],[19.8003,-99.1713],[19.799,-99.1753],[19.7969,-99.1783],[19.7968,-99.1799],[19.7707,-99.18],[19.7485,-99.1762],[19.7471,-99.1777],[19.7447,-99.1776],[19.7346,-99.1842],[19.7228,-99.1902],[19.7215,-99.1893],[19.7196,-99.1902],[19.7135,-99.1902],[19.7084,-99.1931],[19.7072,-99.1927],[19.7061,-99.1841],[19.7053,-99.1846]],[[19.6011,-99.0334],[19.602,-99.0343],[19.599,-99.0363],[19.611,-99.0586],[19.6171,-99.0644],[19.6284,-99.0826],[19.6349,-99.0994],[19.6364,-99.1122],[19.6544,-99.1198],[19.6607,-99.1267],[19.6622,-99.1299],[19.6718,-99.1277],[19.6731,-99.1284],[19.6796,-99.1443],[19.6767,-99.1536],[19.6802,-99.1669],[19.6814,-99.1669],[19.6816,-99.1703],[19.6801,-99.1754],[19.6998,-99.175],[19.7014,-99.178],[19.7028,-99.187],[19.7064,-99.1864],[19.7061,-99.184],[19.7051,-99.1846]],[[19.6764,-99.1542],[19.6728,-99.165],[19.6688,-99.1673],[19.6666,-99.1697],[19.6676,-99.1721],[19.6675,-99.1761],[19.6998,-99.175],[19.7014,-99.1779],[19.7028,-99.187],[19.7063,-99.1866],[19.7061,-99.1839],[19.7048,-99.1847]],[[19.6011,-99.0334],[19.6142,-99.0612],[19.6315,-99.0937],[19.6356,-99.1041],[19.6364,-99.112],[19.6539,-99.1195],[19.6628,-99.1296],[19.674,-99.1306],[19.679,-99.1414],[19.678,-99.1493],[19.6953,-99.1445],[19.7101,-99.1423],[19.7161,-99.1393],[19.7289,-99.1532],[19.7343,-99.1843],[19.7148,-99.1954],[19.7072,-99.1927],[19.7061,-99.1843],[19.7051,-99.1846]],[[19.8423,-99.2393],[19.8408,-99.2395],[19.8263,-99.2485],[19.8214,-99.2448],[19.8197,-99.2393],[19.8238,-99.2321],[19.8226,-99.2107],[19.7989,-99.1795],[19.7667,-99.1814],[19.7586,-99.1774],[19.7486,-99.176],[19.743,-99.1787],[19.7341,-99.1844],[19.7248,-99.1888],[19.7149,-99.1955],[19.7072,-99.1927],[19.7057,-99.1845]],[[19.533,-99.1675],[19.5353,-99.1685],[19.5456,-99.1687],[19.5455,-99.1699],[19.5481,-99.1711],[19.5485,-99.1702],[19.5508,-99.1749],[19.558,-99.1839],[19.558,-99.193],[19.5541,-99.1938],[19.5579,-99.1931],[19.5612,-99.1948],[19.5696,-99.1943],[19.5751,-99.1967],[19.5767,-99.1966],[19.5801,-99.194],[19.5856,-99.1948],[19.5872,-99.1942],[19.5926,-99.1872],[19.5937,-99.1836],[19.6,-99.1836],[19.6061,-99.1822],[19.5986,-99.1837],[19.594,-99.1838],[19.593,-99.1871],[19.5957,-99.1899],[19.6005,-99.1869],[19.6434,-99.1845],[19.6628,-99.1818],[19.6671,-99.184],[19.6733,-99.1837],[19.6745,-99.1834],[19.6747,-99.1825],[19.7073,-99.1927],[19.7056,-99.1845]],[[19.6011,-99.0334],[19.6142,-99.0612],[19.6315,-99.0937],[19.6356,-99.1041],[19.6364,-99.112],[19.6539,-99.1195],[19.6623,-99.1171],[19.6638,-99.1253],[19.6616,-99.1278],[19.6628,-99.1296],[19.674,-99.1306],[19.679,-99.1414],[19.6778,-99.1516],[19.6898,-99.1486],[19.6932,-99.1448],[19.7101,-99.1423],[19.7161,-99.1393],[19.726,-99.1389],[19.7343,-99.1843],[19.7148,-99.1954],[19.7072,-99.1927],[19.7061,-99.1843],[19.7051,-99.1846]]],
+"SH":{"E0600":[["ECATEPEC - TULTITLAN",0,[[0,"4:25"],[1,"4:35"],[2,"4:40"],[3,"4:43"],[4,"4:53"],[5,"5:03"]]],["HUEHUETOCA DORADO",1,[[6,"4:20"],[7,"4:23"],[8,"4:28"],[9,"4:35"],[10,"4:38"]]],["HUEHUETOCA WALMART",2,[[11,"4:35"],[12,"4:45"],[13,"5:04"],[14,"5:10"],[15,"5:15"],[16,"5:20"]]],["HUEHUETOCA MEXIQUENSE",3,[[17,"4:53"],[18,"5:11"]]],["TLANEPANTLA - IZCALLI",4,[[19,"4:35"],[20,"4:42"],[21,"4:46"],[22,"4:50"],[23,"4:55"],[24,"5:00"],[25,"5:10"],[26,"5:15"],[27,"5:20"]]],["ZUMPANGO",5,[[28,"4:45"],[29,"5:25"],[30,"13:05"],[16,"5:34"]]],["TEPOJACO",6,[[31,"4:35"],[32,"4:38"],[33,"4:45"],[34,"4:53"],[35,"5:01"],[36,"5:05"],[37,"5:08"],[38,"5:18"]]],["CUAUTITLAN IZCALLI",7,[[39,"12:20"],[40,"12:30"],[41,"12:35"],[42,"12:45"],[43,"12:50"],[44,"12:55"],[45,"13:00"],[46,"13:05"],[47,"13:10"]]],["BOSQUES DEL LAGO",8,[[48,"12:30"],[49,"12:40"],[50,"12:50"],[51,"12:50"],[52,"12:55"]]]],
+"E1300":[["HUEHUETOCA DORADO",1,[[6,"11:00"],[7,"11:03"],[8,"11:08"],[9,"11:14"],[10,"11:17"]]],["HUEHUETOCA MEXIQUENSE",3,[[17,"11:32"],[18,"11:52"]]],["ZUMPANGO",5,[[28,"11:20"],[29,"12:04"],[30,"12:09"],[16,"12:13"]]],["ECATEPEC - TULTITLAN",null,[[0,"10:45"],[53,"11:00"],[1,"11:10"],[54,"11:15"],[55,"11:25"],[56,"11:35"],[57,"11:45"],[58,"11:50"],[59,"11:53"]]],["HUEHUETOCA WALMART",2,[[11,"4:35"],[12,"4:45"],[13,"5:04"],[14,"5:10"],[15,"5:15"],[16,"5:20"]]],["TLANEPANTLA - IZCALLI",4,[[19,"4:35"],[20,"4:42"],[21,"4:46"],[22,"4:50"],[23,"4:55"],[24,"5:00"],[25,"5:10"],[26,"5:15"],[27,"5:20"]]],["TEPOJACO",6,[[31,"4:35"],[32,"4:38"],[33,"4:45"],[34,"4:53"],[35,"5:01"],[36,"5:05"],[37,"5:08"],[38,"5:18"]]],["CUAUTITLAN IZCALLI",7,[[39,"12:20"],[40,"12:30"],[41,"12:35"],[42,"12:45"],[43,"12:50"],[44,"12:55"],[45,"13:00"],[46,"13:05"],[47,"13:10"]]],["BOSQUES DEL LAGO",8,[[48,"12:30"],[49,"12:40"],[50,"12:50"],[51,"12:50"],[52,"12:55"]]]],
+"E1400":[["CUAUTITLAN IZCALLI",7,[[39,"12:20"],[40,"12:30"],[41,"12:35"],[42,"12:45"],[43,"12:50"],[44,"12:55"],[45,"13:00"],[46,"13:05"],[47,"13:10"]]],["TLANEPANTLA - IZCALLI",4,[[60,"12:00"],[19,"12:10"],[20,"12:20"],[21,"12:23"],[22,"12:30"],[23,"12:40"],[24,"12:50"],[25,"13:00"],[61,"13:03"]]],["HUEHUETOCA DORADO",1,[[6,"11:50"],[7,"11:53"],[8,"11:58"],[9,"12:05"],[10,"12:08"]]],["HUEHUETOCA MEXIQUENSE",3,[[17,"12:23"],[18,"12:43"]]],["ZUMPANGO",9,[[28,"12:10"],[29,"13:00"],[30,"13:05"],[16,"13:11"]]],["ECATEPEC - MELCHOR",10,[[0,"11:35"],[53,"11:50"],[1,"12:00"],[54,"12:05"],[55,"12:15"],[56,"12:15"],[57,"12:35"],[62,"12:40"],[63,"12:43"]]],["BOSQUES DEL LAGO",8,[[48,"12:30"],[49,"12:40"],[50,"12:50"],[51,"12:50"],[52,"12:55"]]],["SANTA ELENA",11,[[64,"13:00"],[65,"13:03"],[66,"13:07"],[67,"13:10"],[68,"13:17"],[69,"13:20"]]],["TEPOJACO",null,[[31,"16:35"],[32,"16:38"],[33,"16:45"],[34,"16:53"],[35,"17:01"],[36,"17:05"],[37,"17:08"],[38,"17:18"]]]],
+"E1830":[["HUEHUETOCA DORADO",1,[[6,"16:20"],[7,"16:22"],[8,"16:26"],[9,"16:30"],[10,"16:33"]]],["HUEHUETOCA MEXIQUENSE",3,[[17,"16:48"],[18,"17:03"]]],["ZUMPANGO",9,[[28,"16:55"],[29,"17:35"],[30,"17:40"],[16,"17:44"]]],["CUAUTITLAN IZCALLI",7,[[39,"12:20"],[40,"12:30"],[41,"12:35"],[42,"12:45"],[43,"12:50"],[44,"12:55"],[45,"13:00"],[46,"13:05"],[47,"13:10"]]],["TLANEPANTLA - IZCALLI",4,[[60,"12:00"],[19,"12:10"],[20,"12:20"],[21,"12:23"],[22,"12:30"],[23,"12:40"],[24,"12:50"],[25,"13:00"],[61,"13:03"]]],["ECATEPEC - MELCHOR",10,[[0,"11:35"],[53,"11:50"],[1,"12:00"],[54,"12:05"],[55,"12:15"],[56,"12:15"],[57,"12:35"],[62,"12:40"],[63,"12:43"]]],["BOSQUES DEL LAGO",8,[[48,"12:30"],[49,"12:40"],[50,"12:50"],[51,"12:50"],[52,"12:55"]]],["SANTA ELENA",11,[[64,"13:00"],[65,"13:03"],[66,"13:07"],[67,"13:10"],[68,"13:17"],[69,"13:20"]]],["TEPOJACO",null,[[31,"16:35"],[32,"16:38"],[33,"16:45"],[34,"16:53"],[35,"17:01"],[36,"17:05"],[37,"17:08"],[38,"17:18"]]]],
+"E2200":[["CUAUTITLAN IZCALLI",7,[[39,"20:35"],[40,"20:42"],[41,"20:45"],[42,"20:50"],[43,"20:55"],[44,"21:00"],[45,"21:07"],[46,"21:12"],[47,"21:20"]]],["HUEHUETOCA DORADO",1,[[6,"19:55"],[7,"19:58"],[8,"20:03"],[9,"20:10"],[10,"20:13"]]],["HUEHUETOCA WALMART",2,[[11,"20:35"],[12,"20:45"],[13,"21:04"],[14,"21:10"],[15,"21:15"],[16,"21:20"]]],["TLANEPANTLA - IZCALLI",4,[[60,"20:00"],[19,"20:10"],[20,"20:20"],[21,"20:23"],[22,"20:30"],[23,"20:40"],[24,"20:50"],[25,"21:00"],[61,"21:03"],[27,"5:20"],[26,"5:15"]]],["ZUMPANGO",5,[[28,"20:25"],[29,"21:05"],[30,"21:10"],[16,"21:14"]]],["ECATEPEC - MELCHOR",12,[[0,"19:40"],[53,"19:50"],[1,"19:55"],[54,"20:00"],[55,"20:10"],[56,"20:20"],[57,"20:30"],[62,"20:35"],[63,"20:38"],[70,"20:45"],[71,"20:50"],[72,"20:54"],[73,"20:59"]]],["COYOTEPEC",3,[[74,"20:45"],[75,"20:49"],[76,"20:53"],[18,"20:58"],[77,"21:02"],[78,"21:08"],[17,"4:53"]]],["TEPOJACO",6,[[31,"4:35"],[32,"4:38"],[33,"4:45"],[34,"4:53"],[35,"5:01"],[36,"5:05"],[37,"5:08"],[38,"5:18"]]],["BOSQUES DEL LAGO",8,[[48,"12:30"],[49,"12:40"],[50,"12:50"],[51,"12:50"],[52,"12:55"]]]],
+"S0520":[["HUEHUETOCA DORADO",1,[[10,"06:12"],[9,"06:15"],[8,"06:23"],[7,"06:23"],[6,"06:50"]]],["HUEHUETOCA MEXIQUENSE",3,[[18,"05:39"],[17,"05:57"],[74,"20:45"],[75,"20:49"],[76,"20:53"],[77,"21:02"],[78,"21:08"]]],["ZUMPANGO",5,[[16,"05:46"],[30,"05:50"],[29,"05:55"],[28,"06:36"]]],["CUAUTITLAN IZCALLI",7,[[39,"20:35"],[40,"20:42"],[41,"20:45"],[42,"20:50"],[43,"20:55"],[44,"21:00"],[45,"21:07"],[46,"21:12"],[47,"21:20"]]],["HUEHUETOCA WALMART",2,[[11,"20:35"],[12,"20:45"],[13,"21:04"],[14,"21:10"],[15,"21:15"],[16,"21:20"]]],["TLANEPANTLA - IZCALLI",4,[[60,"20:00"],[19,"20:10"],[20,"20:20"],[21,"20:23"],[22,"20:30"],[23,"20:40"],[24,"20:50"],[25,"21:00"],[61,"21:03"],[27,"5:20"],[26,"5:15"]]],["ECATEPEC - MELCHOR",12,[[0,"19:40"],[53,"19:50"],[1,"19:55"],[54,"20:00"],[55,"20:10"],[56,"20:20"],[57,"20:30"],[62,"20:35"],[63,"20:38"],[70,"20:45"],[71,"20:50"],[72,"20:54"],[73,"20:59"]]],["TEPOJACO",6,[[31,"4:35"],[32,"4:38"],[33,"4:45"],[34,"4:53"],[35,"5:01"],[36,"5:05"],[37,"5:08"],[38,"5:18"]]],["BOSQUES DEL LAGO",8,[[48,"12:30"],[49,"12:40"],[50,"12:50"],[51,"12:50"],[52,"12:55"]]]],
+"S0620":[["HUEHUETOCA DORADO",1,[[10,"07:12"],[9,"07:15"],[8,"07:23"],[7,"07:27"],[6,"07:50"]]],["HUEHUETOCA WALMART",2,[[16,"07:05"],[15,"07:10"],[14,"07:15"],[13,"07:20"],[12,"07:40"],[11,"07:50"]]],["ZUMPANGO",5,[[16,"06:46"],[30,"06:50"],[29,"06:55"],[28,"07:36"]]],["TLANEPANTLA - IZCALLI",4,[[61,"07:17"],[25,"07:20"],[24,"07:30"],[23,"07:40"],[22,"07:50"],[21,"07:57"],[20,"08:00"],[19,"08:10"],[60,"08:20"],[27,"5:20"],[26,"5:15"]]],["ECATEPEC - MELCHOR",12,[[73,"06:51"],[72,"06:56"],[71,"07:00"],[70,"07:05"],[62,"07:15"],[57,"07:20"],[56,"07:30"],[55,"07:40"],[54,"07:45"],[1,"07:55"],[53,"08:05"],[0,"08:30"],[63,"20:38"]]],["CUAUTITLAN IZCALLI",7,[[47,"06:55"],[46,"07:00"],[45,"07:05"],[44,"07:10"],[43,"07:15"],[42,"07:20"],[41,"07:30"],[40,"07:35"],[39,"07:45"]]],["COYOTEPEC",3,[[78,"06:40"],[77,"06:46"],[18,"06:50"],[76,"06:55"],[75,"06:59"],[74,"07:04"],[17,"4:53"]]],["TEPOJACO",6,[[31,"4:35"],[32,"4:38"],[33,"4:45"],[34,"4:53"],[35,"5:01"],[36,"5:05"],[37,"5:08"],[38,"5:18"]]],["BOSQUES DEL LAGO",8,[[48,"12:30"],[49,"12:40"],[50,"12:50"],[51,"12:50"],[52,"12:55"]]]],
+"S1420":[["HUEHUETOCA WALMART",13,[[16,"15:05"],[15,"15:10"],[14,"15:15"],[13,"15:20"],[12,"15:40"],[11,"15:50"]]],["HUEHUETOCA DORADO",1,[[79,"14:25"],[80,"14:30"],[18,"14:39"],[17,"14:57"],[10,"15:12"],[9,"15:15"],[8,"15:23"],[7,"15:27"],[6,"15:50"]]],["ZUMPANGO",5,[[16,"14:46"],[30,"14:50"],[29,"14:55"],[28,"15:36"]]],["TLANEPANTLA - IZCALLI",4,[[27,"15:00"],[26,"15:05"],[25,"15:10"],[24,"15:20"],[23,"15:25"],[22,"15:30"],[21,"15:34"],[20,"15:38"],[19,"15:45"]]],["TEPOJACO",6,[[38,"14:29"],[37,"14:39"],[36,"14:42"],[35,"14:46"],[81,"14:54"],[33,"15:02"],[32,"15:09"],[31,"15:12"]]],["ECATEPEC - TULTITLAN",0,[[0,"4:25"],[1,"4:35"],[2,"4:40"],[3,"4:43"],[4,"4:53"],[5,"5:03"]]],["CUAUTITLAN IZCALLI",7,[[39,"12:20"],[40,"12:30"],[41,"12:35"],[42,"12:45"],[43,"12:50"],[44,"12:55"],[45,"13:00"],[46,"13:05"],[47,"13:10"]]],["BOSQUES DEL LAGO",8,[[48,"12:30"],[49,"12:40"],[50,"12:50"],[51,"12:50"],[52,"12:55"]]]],
+"S1550":[["HUEHUETOCA WALMART",2,[[16,"16:35"],[15,"16:40"],[14,"16:45"],[13,"16:50"],[12,"17:10"],[11,"17:20"]]],["HUEHUETOCA DORADO",1,[[79,"15:55"],[80,"16:00"],[18,"16:09"],[17,"16:27"],[10,"16:42"],[9,"16:45"],[8,"16:53"],[7,"16:57"],[6,"17:20"]]],["TLANEPANTLA - IZCALLI",14,[[27,"16:30"],[26,"16:35"],[25,"16:40"],[24,"16:50"],[23,"16:55"],[22,"17:00"],[21,"17:04"],[20,"17:08"],[19,"17:15"]]],["HUEHUETOCA MEXIQUENSE",3,[[17,"16:48"],[18,"17:03"]]],["ZUMPANGO",9,[[28,"16:55"],[29,"17:35"],[30,"17:40"],[16,"17:44"]]],["CUAUTITLAN IZCALLI",7,[[39,"12:20"],[40,"12:30"],[41,"12:35"],[42,"12:45"],[43,"12:50"],[44,"12:55"],[45,"13:00"],[46,"13:05"],[47,"13:10"]]],["ECATEPEC - MELCHOR",10,[[0,"11:35"],[53,"11:50"],[1,"12:00"],[54,"12:05"],[55,"12:15"],[56,"12:15"],[57,"12:35"],[62,"12:40"],[63,"12:43"]]],["BOSQUES DEL LAGO",8,[[48,"12:30"],[49,"12:40"],[50,"12:50"],[51,"12:50"],[52,"12:55"]]],["SANTA ELENA",11,[[64,"13:00"],[65,"13:03"],[66,"13:07"],[67,"13:10"],[68,"13:17"],[69,"13:20"]]],["TEPOJACO",null,[[31,"16:35"],[32,"16:38"],[33,"16:45"],[34,"16:53"],[35,"17:01"],[36,"17:05"],[37,"17:08"],[38,"17:18"]]]],
+"S2220":[["HUEHUETOCA DORADO",1,[[10,"23:12"],[9,"23:15"],[8,"23:23"],[7,"23:27"],[6,"23:50"],[79,"15:55"],[80,"16:00"],[18,"16:09"],[17,"16:27"]]],["HUEHUETOCA MEXIQUENSE",3,[[18,"22:39"],[17,"22:57"]]],["ZUMPANGO",9,[[16,"22:46"],[30,"22:50"],[29,"22:55"],[28,"23:35"]]],["ECATEPEC - MELCHOR",12,[[73,"23:06"],[72,"23:11"],[71,"23:15"],[70,"23:20"],[62,"23:30"],[57,"23:35"],[56,"23:45"],[55,"23:55"],[54,"00:05"],[1,"00:10"],[53,"00:20"],[0,"00:35"],[63,"20:38"]]],["HUEHUETOCA WALMART",2,[[16,"16:35"],[15,"16:40"],[14,"16:45"],[13,"16:50"],[12,"17:10"],[11,"17:20"]]],["TLANEPANTLA - IZCALLI",14,[[27,"16:30"],[26,"16:35"],[25,"16:40"],[24,"16:50"],[23,"16:55"],[22,"17:00"],[21,"17:04"],[20,"17:08"],[19,"17:15"]]],["CUAUTITLAN IZCALLI",7,[[39,"12:20"],[40,"12:30"],[41,"12:35"],[42,"12:45"],[43,"12:50"],[44,"12:55"],[45,"13:00"],[46,"13:05"],[47,"13:10"]]],["BOSQUES DEL LAGO",8,[[48,"12:30"],[49,"12:40"],[50,"12:50"],[51,"12:50"],[52,"12:55"]]],["SANTA ELENA",11,[[64,"13:00"],[65,"13:03"],[66,"13:07"],[67,"13:10"],[68,"13:17"],[69,"13:20"]]],["TEPOJACO",null,[[31,"16:35"],[32,"16:38"],[33,"16:45"],[34,"16:53"],[35,"17:01"],[36,"17:05"],[37,"17:08"],[38,"17:18"]]]],
+"S2320":[["HUEHUETOCA DORADO",1,[[10,"00:12"],[9,"00:15"],[8,"00:23"],[7,"00:27"],[6,"00:50"],[79,"15:55"],[80,"16:00"],[18,"16:09"],[17,"16:27"]]],["HUEHUETOCA MEXIQUENSE",3,[[18,"23:39"],[17,"23:57"]]],["HUEHUETOCA WALMART",2,[[11,"00:15"],[16,"16:35"],[15,"16:40"],[14,"16:45"],[13,"16:50"],[12,"17:10"]]],["ZUMPANGO",9,[[16,"23:46"],[30,"23:50"],[29,"23:55"],[28,"00:36"],[82,"00:56"]]],["CUAUTITLAN IZCALLI",7,[[47,"23:55"],[46,"00:00"],[45,"00:05"],[44,"00:10"],[43,"00:15"],[42,"00:20"],[41,"00:30"],[40,"00:35"],[39,"00:45"]]],["ECATEPEC - TULTITLAN",null,[[83,"00:05"],[84,"00:05"],[85,"00:20"],[86,"00:25"],[87,"00:35"],[88,"00:05"],[1,"00:50"],[53,"01:00"],[0,"01:10"],[54,"11:15"],[55,"11:25"],[56,"11:35"],[57,"11:45"],[58,"11:50"],[59,"11:53"]]],["MELCHOR - TULTEPEC",15,[[73,"00:08"],[72,"00:13"],[71,"00:17"],[70,"00:22"],[89,"00:25"],[90,"00:28"],[62,"00:32"],[57,"00:37"],[56,"00:47"],[91,"00:55"],[55,"07:40"],[54,"07:45"],[1,"07:55"],[53,"08:05"],[0,"08:30"],[63,"20:38"],[92,"01:00"]]],["TLANEPANTLA - IZCALLI",14,[[26,"23:40"],[93,"23:47"],[25,"23:54"],[24,"00:07"],[23,"00:12"],[22,"00:17"],[21,"00:27"],[20,"00:37"],[19,"00:53"],[60,"01:15"],[27,"16:30"]]],["SANTA ELENA",11,[[64,"13:00"],[65,"13:03"],[66,"13:07"],[67,"13:10"],[68,"13:17"],[69,"13:20"]]],["TEPOJACO",null,[[31,"16:35"],[32,"16:38"],[33,"16:45"],[34,"16:53"],[35,"17:01"],[36,"17:05"],[37,"17:08"],[38,"17:18"]]]]}};
+
+{
+const SC01=[19.7057,-99.1845];
+const MID={E0600:"1kE--2XxLWY_m7s8SUCvtMWcbMcGU2sQ",E1300:"13s-qyPnox0CMd-xU88JynIGkdwwpJ-A",E1400:"1s83_6WtVnd77B7UbT-iAeJSmz41h0_8",E1830:"1Iopv0YgNZfAYRyr6o1gXF8IhlYpOWxo",E2200:"1kfkf6hLx_EL7xS85NQbo9IdNKddnJCU",S0520:"1xYWY0qYh9kuHWEbzL0nKfj5_XHDy3gs",S0620:"1Xt_ix3Ydy-UZRRSRwZz3wcAdqH5w-Ag",S1420:"1TlRB-3dzUUxEpCY-6mVnzuQgINtVgjM",S1550:"1esNP3OBhwrKdFPIfPxXsOxmapIDzjSQ",S2220:"1_luVIjBe1qa1j-n7MZEZbo6AUS9oVXE",S2320:"17zDfqK9VJ5TcmWBj_9fgsVt9pq7L6YA"};
+const SHIFTS=[["E0600","Entrada 06:00"],["E1300","Entrada 13:00"],["E1400","Entrada 14:00"],["E1830","Entrada 18:30"],["E2200","Entrada 22:00"],["S0520","Salida 05:20"],["S0620","Salida 06:20"],["S1420","Salida 14:20"],["S1550","Salida 15:50"],["S2220","Salida 22:20"],["S2320","Salida 23:20"]];
+const COL={"CUAUTITLAN IZCALLI":"#c2185b","TLANEPANTLA - IZCALLI":"#0097a7","HUEHUETOCA DORADO":"#f9a825","HUEHUETOCA WALMART":"#1565c0","HUEHUETOCA MEXIQUENSE":"#ec407a","COYOTEPEC":"#00897b","ZUMPANGO":"#455a64","ECATEPEC - MELCHOR":"#e65100","ECATEPEC - TULTITLAN":"#a52714","MELCHOR - TULTEPEC":"#ff7043","BOSQUES DEL LAGO":"#2e7d32","SANTA ELENA":"#8e24aa","TEPOJACO":"#6d4c41"};
+const MUN={"CUAUTITLAN IZCALLI":["Cuautitlán Izcalli"],"TLANEPANTLA - IZCALLI":["Tlalnepantla","Tultitlán","Cuautitlán Izcalli"],"HUEHUETOCA DORADO":["Huehuetoca","Teoloyucan"],"HUEHUETOCA WALMART":["Huehuetoca","Teoloyucan"],"HUEHUETOCA MEXIQUENSE":["Huehuetoca","Coyotepec","Teoloyucan"],"COYOTEPEC":["Coyotepec","Teoloyucan"],"ZUMPANGO":["Zumpango","Teoloyucan"],"ECATEPEC - MELCHOR":["Ecatepec","Coacalco","Tultepec","Melchor Ocampo"],"ECATEPEC - TULTITLAN":["Ecatepec","Coacalco","Tultitlán"],"MELCHOR - TULTEPEC":["Ecatepec","Tultepec","Melchor Ocampo"],"BOSQUES DEL LAGO":["Cuautitlán Izcalli"],"SANTA ELENA":["Cuautitlán","Tultepec"],"TEPOJACO":["Cuautitlán Izcalli"]};
+const KEEP=new Set(["DIF","FES","G500","3B","UCTM","SC01"]),LOW=new Set(["de","del","la","las","los","y","en","el"]);
+const nice=s=>s.toLowerCase().split(/(\s+|\(|\)|-)/).map((w,i)=>KEEP.has(w.toUpperCase())?w.toUpperCase():LOW.has(w)&&i?w:w.charAt(0).toUpperCase()+w.slice(1)).join("").replace(/\bAv\b/g,"Av.").replace(/\bPte\b/g,"Pte.").replace(/\bSta\b/g,"Sta.").replace(/Mcdonald|Mc Donalds/g,"McDonald's").replace(/McDonald's's/g,"McDonald's");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
+const min=t=>{const[h,m]=t.split(":").map(Number);return h*60+m};
+const ampm=t=>{let[h,m]=t.split(":").map(Number);const p=h<12?"a.m.":"p.m.";h=h%12||12;return `${h}:${String(m).padStart(2,"0")} ${p}`};
+const gm=(a,b)=>`https://www.google.com/maps/search/?api=1&query=${a},${b}`;
+const $=id=>document.getElementById(id);
+const store={get:k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const label=c=>SHIFTS.find(s=>s[0]===c)[1];
+
+function build(code){
+ const T=min(code.slice(1,3)+":"+code.slice(3)),ent=code[0]==="E";
+ return DATA.SH[code].map(([n,li,st],i)=>{
+  n=n.replace("MEXIQUENCE","MEXIQUENSE");
+  const s=st.map(([k,t])=>{const[nm,la,lo,rf]=DATA.STOPS[k];const d=((ent?T-min(t):min(t)-T)%1440+1440)%1440;const N=nice(nm),Rf=nice(rf||"");return{n:N,la,lo,r:norm(Rf)===norm(N)?"":Rf,t,ok:d<=240}});
+  return{i,key:n,n:nice(n),c:COL[n]||"#607d8b",m:MUN[n]||[],s,bad:s.filter(x=>!x.ok).length,line:li==null?null:DATA.LINES[li],ent};
+ });
+}
+
+// ---- estado ----
+const S={step:0,code:null,R:[],r:null,s:null,mun:null,near:null,form:store.get("sc01-form")||{}};
+
+// ---- mapa: tu Google My Maps del turno elegido ----
+let lastSrc="";
+function showMap(ll,z){
+ const id=MID[S.code];if(!id)return;
+ const src=`https://www.google.com/maps/d/embed?mid=${id}&ll=${ll[0]},${ll[1]}&z=${z}`;
+ if(src!==lastSrc){$("map").src=src;lastSrc=src}
+ $("maplink").href=`https://www.google.com/maps/d/viewer?mid=${id}&ll=${ll[0]},${ll[1]}&z=${z}`;
+}
+function center(pts){const la=pts.map(p=>p[0]),lo=pts.map(p=>p[1]);const c=[(Math.min(...la)+Math.max(...la))/2,(Math.min(...lo)+Math.max(...lo))/2];const span=Math.max(Math.max(...la)-Math.min(...la),(Math.max(...lo)-Math.min(...lo))*.95);return{c,z:span>.25?10:span>.12?11:span>.06?12:13}}
+function drawAll(list){const pts=list.flatMap(r=>r.s.map(s=>[s.la,s.lo])).concat([SC01]);const{c,z}=center(pts);showMap(c,z)}
+function drawRoute(r){if(S.s!=null){const s=r.s[S.s];showMap([s.la,s.lo],16)}else{const{c,z}=center(r.s.map(s=>[s.la,s.lo]).concat([SC01]));showMap(c,z)}}
+const initMap=()=>{};
+// ---- pasos ----
+const P=$("panel");
+function foot(text,ok,fn){P.insertAdjacentHTML("beforeend",`<div class="foot"><button class="cta" id="next" ${ok?"":"disabled"}>${text}</button></div>`);$("next").onclick=fn}
+function go(n){
+ S.step=n;
+ document.querySelectorAll("#steps li").forEach((li,k)=>{li.className=k===n-1?"on":k<n-1?"done":""});
+ $("mapwrap").classList.toggle("off",!(n===2||n===3));
+ [null,stepShift,stepRoute,stepStop,stepForm,stepFicha][n]();
+ scrollTo(0,0);P.scrollTop=0;
+}
+$("back").onclick=()=>{if(S.step<=1){$("app").classList.remove("on");$("home").style.display=""}else go(S.step===5?1:S.step-1)};
+$("start").onclick=()=>{$("home").style.display="none";$("app").classList.add("on");initMap();const last=store.get("sc01-ultimo");go(1);if(last)P.insertAdjacentHTML("afterbegin",`<p class="info">Ya te registraste en <b>${esc(last.parada)}</b> (${esc(last.ruta)}, ${esc(last.turno)}). Si cambias de parada, vuelve a registrarte.</p>`)};
+
+function stepShift(){
+ const opt=c=>`<button class="opt ${S.code===c[0]?"sel":""}" data-c="${c[0]}"><span><b>${c[1].split(" ")[1]}</b><small>${DATA.SH[c[0]].length} rutas</small></span></button>`;
+ P.innerHTML=`<h2>¿En qué turno trabajas?</h2><p class="meta">Elige si vas a entrar o a salir del centro y a qué hora.</p>
+ <p class="sub">ENTRADAS · te recogen y te llevan a ${CENTRO}</p><div class="grid">${SHIFTS.filter(s=>s[0][0]==="E").map(opt).join("")}</div>
+ <p class="sub">SALIDAS · te llevan de ${CENTRO} a tu parada</p><div class="grid">${SHIFTS.filter(s=>s[0][0]==="S").map(opt).join("")}</div>`;
+ P.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{if(S.code!==b.dataset.c){S.code=b.dataset.c;S.R=build(S.code);S.r=S.s=S.mun=S.near=null}go(2)});
+}
+
+function stepRoute(){
+ const muns=[...new Set(S.R.flatMap(r=>r.m))].sort((a,b)=>a.localeCompare(b,"es"));
+ const vis=S.R.filter(r=>!S.mun||r.m.includes(S.mun));
+ P.innerHTML=`<h2>¿Qué ruta te queda?</h2><p class="meta">${label(S.code)} · filtra por municipio o usa tu ubicación.</p>
+ <button class="locb" id="loc">📍 Buscar la parada más cercana a mí</button>
+ <div class="chips"><button class="chip ${S.mun?"":"sel"}" data-m="">Todos</button>${muns.map(m=>`<button class="chip ${S.mun===m?"sel":""}" data-m="${esc(m)}">${esc(m)}</button>`).join("")}</div>
+ <ul class="list">${vis.map(r=>`<li><button class="opt ${S.r===r.i?"sel":""}" data-r="${r.i}"><i class="bar" style="background:${r.c}"></i><span><b>${esc(r.n)}</b><small>${r.s.length} paradas · ${esc(r.m.join(", "))}</small></span>${r.bad?`<span class="tag">Horario por confirmar</span>`:""}</button></li>`).join("")}</ul>`;
+ P.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{S.mun=b.dataset.m||null;stepRoute();drawAll(S.R.filter(r=>!S.mun||r.m.includes(S.mun)))});
+ P.querySelectorAll(".list .opt").forEach(b=>b.onclick=()=>pickRoute(+b.dataset.r));
+ $("loc").onclick=locate;
+ drawAll(vis);
+}
+function pickRoute(i){S.r=i;S.s=S.near&&S.near.r===i?S.near.s:null;go(3)}
+
+function stepStop(){
+ const r=S.R[S.r];
+ const nr=S.near&&S.near.r===S.r?S.near:null;
+ P.innerHTML=`<p class="meta" style="margin:0 0 4px"><i style="display:inline-block;width:12px;height:12px;border-radius:50%;background:${r.c}"></i> Ruta ${esc(r.n)} · ${label(S.code)}</p>
+ <h2>¿En qué parada ${r.ent?"subes":"bajas"}?</h2><p class="meta">Toca tu parada en la lista o en el mapa.</p>
+ ${nr?`<p class="info">La más cercana a ti es <b>${esc(r.s[nr.s].n)}</b>, a ${nr.d<1?Math.round(nr.d*1000)+" m":nr.d.toFixed(1)+" km"} en línea recta.</p>`:""}
+ ${r.bad?`<p class="warn">Algunos horarios de esta ruta no coinciden con el turno y están por confirmar. Aun así puedes registrarte: nos ayuda a ajustarlos.</p>`:""}
+ <ul class="list" style="--c:${r.c}">${r.s.map((s,j)=>`<li><button class="opt ${S.s===j?"sel":""}" data-s="${j}"><span class="n">${j+1}</span><span><span class="${s.ok?"tm":"q"}">${s.ok?ampm(s.t):"Hora por confirmar"}</span><b>${esc(s.n)}</b>${s.r?`<small>Referencia: ${esc(s.r)}</small>`:""}</span></button></li>`).join("")}</ul>`;
+ P.querySelectorAll(".opt").forEach(b=>b.onclick=()=>pickStop(+b.dataset.s));
+ foot("Continuar con mis datos",S.s!=null,()=>go(4));
+ drawRoute(r);
+}
+function pickStop(j){S.s=j;stepStop()}
+
+function stepForm(){
+ const r=S.R[S.r],s=r.s[S.s],f=S.form;
+ P.innerHTML=`<h2>Tus datos</h2><p class="meta">Para apartar tu lugar en <b>${esc(s.n)}</b> · Ruta ${esc(r.n)} · ${label(S.code)}${s.ok?" · "+ampm(s.t):""}</p>
+ <form id="frm" novalidate>
+  <div class="f"><label for="nombre">Nombre completo</label><input type="text" id="nombre" autocomplete="name" value="${esc(f.nombre)}" required><div class="err">Escribe tu nombre y apellido.</div></div>
+  <div class="f"><label for="empleado">Número de empleado</label><input type="text" id="empleado" inputmode="numeric" value="${esc(f.empleado)}"><div class="hint">Si aún no lo tienes, déjalo vacío.</div></div>
+  <div class="f"><label for="tel">Celular (10 dígitos)</label><input type="tel" id="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10" value="${esc(f.tel)}" required><div class="err">Escribe un celular de 10 dígitos.</div><div class="hint">Lo usamos solo para avisarte de cambios en tu ruta.</div></div>
+  <div class="f"><label for="inicio">¿Desde qué día la usarás?</label><input type="date" id="inicio" value="${esc(f.inicio||today())}"></div>
+  <div class="f"><label class="check"><input type="checkbox" id="acepto" ${f.acepto?"checked":""}> <span>Acepto que Mercado Libre use estos datos para organizar el transporte de personal, conforme a su aviso de privacidad.</span></label><div class="err">Necesitamos tu autorización para registrarte.</div></div>
+ </form>`;
+ foot("Registrarme en esta parada",true,submit);
+ $("frm").addEventListener("input",e=>{const el=e.target;if(el.id==="tel")el.value=el.value.replace(/\D/g,"").slice(0,10);el.closest(".f")?.classList.remove("bad")});
+ $("frm").onsubmit=e=>{e.preventDefault();submit()};
+}
+function today(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`}
+async function submit(){
+ const v=id=>$(id).value.trim(),bad=(id,c)=>{$(id).closest(".f").classList.toggle("bad",c);return c};
+ const e1=bad("nombre",v("nombre").split(/\s+/).length<2),e2=bad("tel",!/^\d{10}$/.test(v("tel"))),e3=bad("acepto",!$("acepto").checked);
+ if(e1||e2||e3){P.querySelector(".bad input")?.focus();return}
+ const r=S.R[S.r],s=r.s[S.s];
+ S.form={nombre:v("nombre"),empleado:v("empleado"),tel:v("tel"),inicio:v("inicio"),acepto:true};store.set("sc01-form",{...S.form});
+ const folio=(Date.now().toString(36).slice(-4)+Math.random().toString(36).slice(2,4)).toUpperCase();
+ const rec={folio,centro:CENTRO,nombre:S.form.nombre,empleado:S.form.empleado,tel:S.form.tel,inicio:S.form.inicio,turno:label(S.code),ruta:r.n,parada:s.n,hora:s.ok?s.t:"por confirmar",ref:s.r,lat:s.la,lng:s.lo,dist:S.near&&S.near.r===S.r&&S.near.s===S.s?S.near.d.toFixed(2):""};
+ const btn=$("next");btn.disabled=true;btn.textContent="Enviando…";
+ let sent=false,err="";
+ const on=!!GFORM.action;
+ if(on){const body=new URLSearchParams();rec.coords=rec.lat+","+rec.lng;
+  for(const[k,e]of Object.entries(GFORM.entries))if(rec[k]!=null&&rec[k]!=="")body.append(e,String(rec[k]));
+  try{await fetch(GFORM.action,{method:"POST",mode:"no-cors",body});sent=true}catch(x){err="No hay conexión. Revisa tus datos móviles e intenta de nuevo."}}
+ if(on&&!sent){btn.disabled=false;btn.textContent="Registrarme en esta parada";P.insertAdjacentHTML("afterbegin",`<p class="warn">${err}</p>`);return}
+ S.rec={...rec,sent};store.set("sc01-ultimo",S.rec);go(5);
+}
+
+function stepFicha(){
+ const x=S.rec;
+ P.innerHTML=`${x.sent?`<p class="ok">✓ ¡Listo, ${esc(x.nombre.split(" ")[0])}! Tu registro quedó guardado.</p>`:`<p class="warn">Modo prueba: este registro no se guardó porque la página aún no está conectada a la hoja de registros.</p>`}
+ <div class="ficha"><div class="hd"><small>Ficha de abordaje · Folio ${esc(x.folio)}</small><b>Ruta ${esc(x.ruta)}</b></div>
+ <div class="bd"><div><small style="color:var(--mute);font-weight:700">${x.turno.startsWith("Entrada")?"Sube a las":"Sale de "+CENTRO+" · bajas en tu parada"}</small><div class="big">${x.hora==="por confirmar"?"Por confirmar":ampm(x.hora)}</div></div>
+ <div class="kv"><small>Parada</small>${esc(x.parada)}${x.ref?`<br><span style="color:var(--mute)">Referencia: ${esc(x.ref)}</span>`:""}</div>
+ <div class="row2"><div class="kv"><small>Turno</small>${esc(x.turno)}</div><div class="kv"><small>Desde</small>${esc(x.inicio.split("-").reverse().join("/"))}</div></div>
+ <div class="kv"><small>Nombre</small>${esc(x.nombre)}</div></div></div>
+ <div class="btns"><a class="cta" style="display:grid;place-items:center;text-decoration:none" href="${gm(x.lat,x.lng)}" target="_blank" rel="noopener">Cómo llegar a mi parada</a><button class="btn2" id="share">Compartir mi ficha</button><button class="btn2" id="again">Registrar otra parada</button></div>
+ <p class="meta" style="margin-top:16px">Llega 10 minutos antes. Horarios y rutas sujetos a cambios; si cambia algo te avisaremos al ${esc(x.tel)}.</p>`;
+ const txt=`Ficha de abordaje ${CENTRO} · Folio ${x.folio}\n${x.turno} · Ruta ${x.ruta}\nParada: ${x.parada}${x.ref?" ("+x.ref+")":""}\nHora: ${x.hora==="por confirmar"?"por confirmar":ampm(x.hora)}\n${gm(x.lat,x.lng)}`;
+ $("share").onclick=async e=>{try{if(navigator.share){await navigator.share({title:"Mi ficha de abordaje",text:txt});return}await navigator.clipboard.writeText(txt);e.target.textContent="¡Copiada!"}catch{}};
+ $("again").onclick=()=>{S.r=S.s=null;go(1)};
+}
+
+// ---- ubicación ----
+const hav=(a,b,c,d)=>{const t=Math.PI/180,x=Math.sin((c-a)*t/2)**2+Math.cos(a*t)*Math.cos(c*t)*Math.sin((d-b)*t/2)**2;return 12742*Math.asin(Math.sqrt(x))};
+function locate(){
+ const b=$("loc");
+ if(!navigator.geolocation||!isSecureContext){b.textContent="La ubicación solo funciona desde el link web (https)";return}
+ b.textContent="Buscando tu ubicación…";
+ navigator.geolocation.getCurrentPosition(p=>{
+  const o=[p.coords.latitude,p.coords.longitude];let best=null;
+  S.R.forEach(r=>r.s.forEach((s,j)=>{const d=hav(o[0],o[1],s.la,s.lo);if(!best||d<best.d)best={r:r.i,s:j,d,o}}));
+  S.near=best;
+  if(best.d>3){b.textContent="📍 Buscar la parada más cercana a mí";P.insertAdjacentHTML("afterbegin",`<p class="warn">Ninguna ruta de este turno pasa cerca de ti (la parada más cercana está a ${best.d.toFixed(1)} km). Pregunta a Reclutamiento por opciones.</p>`);return}
+  pickRoute(best.r);
+ },()=>{b.textContent="No pudimos obtener tu ubicación. Revisa el permiso."},{enableHighAccuracy:true,timeout:12000});
+}
+}
+</script>
+</body>
+</html>
