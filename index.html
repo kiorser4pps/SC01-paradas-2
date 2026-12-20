@@ -291,11 +291,51 @@ function stepFicha(){
  <div class="kv"><small>Parada</small>${esc(x.parada)}${x.ref?`<br><span style="color:var(--mute)">Referencia: ${esc(x.ref)}</span>`:""}</div>
  <div class="row2"><div class="kv"><small>Turno</small>${esc(x.turno)}</div><div class="kv"><small>Desde</small>${esc(x.inicio.split("-").reverse().join("/"))}</div></div>
  <div class="kv"><small>Nombre</small>${esc(x.nombre)}</div></div></div>
- <div class="btns"><a class="cta" style="display:grid;place-items:center;text-decoration:none" href="${gm(x.lat,x.lng)}" target="_blank" rel="noopener">Cómo llegar a mi parada</a><button class="btn2" id="share">Compartir mi ficha</button><button class="btn2" id="again">Registrar otra parada</button></div>
+ <div class="btns"><a class="cta" style="display:grid;place-items:center;text-decoration:none" href="${gm(x.lat,x.lng)}" target="_blank" rel="noopener">Cómo llegar a mi parada</a><button class="btn2" id="share">📲 Compartir mi ficha (imagen)</button><button class="btn2" id="again">Registrar otra parada</button></div>
  <p class="meta" style="margin-top:16px">Llega 10 minutos antes. Horarios y rutas sujetos a cambios; si cambia algo te avisaremos al ${esc(x.tel)}.</p>`;
  const txt=`Ficha de abordaje ${CENTRO} · Folio ${x.folio}\n${x.turno} · Ruta ${x.ruta}\nParada: ${x.parada}${x.ref?" ("+x.ref+")":""}\nHora: ${x.hora==="por confirmar"?"por confirmar":ampm(x.hora)}\n${gm(x.lat,x.lng)}`;
- $("share").onclick=async e=>{try{if(navigator.share){await navigator.share({title:"Mi ficha de abordaje",text:txt});return}await navigator.clipboard.writeText(txt);e.target.textContent="¡Copiada!"}catch{}};
+ $("share").onclick=async e=>{const b=e.target,lbl=b.textContent;b.disabled=true;b.textContent="Preparando imagen…";
+  try{const blob=await fichaPNG(x),file=new File([blob],`Ficha-SC01-${x.folio}.png`,{type:"image/png"});
+   if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file]})}
+   else{const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=file.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);b.textContent="Imagen descargada";setTimeout(()=>b.textContent=lbl,2500)}
+  }catch(err){if(err&&err.name!=="AbortError"){try{await navigator.clipboard.writeText(txt);b.textContent="Se copió el texto"}catch{b.textContent="No se pudo compartir"}setTimeout(()=>b.textContent=lbl,2500)}}
+  b.disabled=false;if(b.textContent==="Preparando imagen…")b.textContent=lbl};
  $("again").onclick=()=>{S.r=S.s=null;go(1)};
+}
+
+// ---- imagen de la ficha para WhatsApp ----
+async function fichaPNG(x){
+ try{await Promise.all(["800 64px Figtree","700 40px Figtree","400 36px Figtree"].map(f=>document.fonts.load(f)))}catch{}
+ const W=1080,H=1350,c=document.createElement("canvas");c.width=W;c.height=H;const g=c.getContext("2d");
+ const r=S.R[S.r]||{c:"#2d3277"},col=r.c||"#2d3277",F="Figtree, Arial, sans-serif";
+ const rr=(x0,y0,w,h,rad,fill)=>{g.beginPath();g.roundRect?g.roundRect(x0,y0,w,h,rad):g.rect(x0,y0,w,h);g.fillStyle=fill;g.fill()};
+ const wrap=(t,x0,y0,maxW,lh,max=3)=>{const ws=String(t).split(/\s+/);let line="",n=0;for(let i=0;i<ws.length;i++){const test=line?line+" "+ws[i]:ws[i];if(g.measureText(test).width>maxW&&line){g.fillText(line,x0,y0+n*lh);n++;line=ws[i];if(n===max-1){const rest=ws.slice(i).join(" ");let s=rest;while(g.measureText(s+"…").width>maxW&&s.length)s=s.slice(0,-1);g.fillText(s===rest?s:s+"…",x0,y0+n*lh);return n+1}}else line=test}g.fillText(line,x0,y0+n*lh);return n+1};
+ g.fillStyle="#f5f5f3";g.fillRect(0,0,W,H);
+ // encabezado amarillo
+ g.fillStyle="#ffe600";g.fillRect(0,0,W,300);
+ g.fillStyle="#2d3277";g.font=`700 34px ${F}`;g.fillText(x.prop?"REGISTRO DE INTERÉS · TRANSPORTE SC01":"FICHA DE ABORDAJE · TRANSPORTE SC01",70,90);
+ g.font=`800 64px ${F}`;const ln=wrap("Ruta "+x.ruta,70,175,W-140,72,2);
+ g.font=`400 32px ${F}`;g.fillStyle="#1a1a1a";g.fillText(`Folio ${x.folio}`,70,ln>1?285:270);
+ // tarjeta
+ rr(50,340,W-100,840,36,"#ffffff");g.save();g.beginPath();g.roundRect?g.roundRect(50,340,W-100,840,36):g.rect(50,340,W-100,840);g.clip();g.fillStyle=col;g.fillRect(50,340,18,840);g.restore();
+ let y=420;g.fillStyle="#5f6368";g.font=`700 34px ${F}`;g.fillText(x.turno.startsWith("Entrada")?"SUBE A LAS":"SALE DE SC01 · BAJAS EN TU PARADA",110,y);
+ y+=120;g.fillStyle="#1a1a1a";g.font=`800 128px ${F}`;g.fillText(x.hora==="por confirmar"?"Por confirmar":ampm(x.hora),106,y);
+ y+=90;g.fillStyle="#5f6368";g.font=`700 32px ${F}`;g.fillText("PARADA",110,y);
+ y+=56;g.fillStyle="#1a1a1a";g.font=`700 46px ${F}`;y+=(wrap(x.parada,110,y,W-230,56,2)-1)*56;
+ if(x.ref){y+=52;g.fillStyle="#5f6368";g.font=`400 36px ${F}`;y+=(wrap("Referencia: "+x.ref,110,y,W-230,46,2)-1)*46}
+ y+=84;g.fillStyle="#5f6368";g.font=`700 32px ${F}`;g.fillText("TURNO",110,y);g.fillText("DESDE",600,y);
+ y+=54;g.fillStyle="#1a1a1a";g.font=`400 42px ${F}`;g.fillText(x.turno,110,y);g.fillText(x.inicio.split("-").reverse().join("/"),600,y);
+ y+=84;g.fillStyle="#5f6368";g.font=`700 32px ${F}`;g.fillText("NOMBRE",110,y);
+ y+=54;g.fillStyle="#1a1a1a";g.font=`400 42px ${F}`;wrap(x.nombre,110,y,W-230,50,1);
+ const k=S.s!=null&&r.s?S.s+1:0,N=r.s?r.s.length:0;
+ if(k){g.strokeStyle="#e6e6e6";g.lineWidth=2;g.beginPath();g.moveTo(110,1070);g.lineTo(W-110,1070);g.stroke();
+  g.fillStyle=col;g.beginPath();g.arc(140,1120,28,0,7);g.fill();g.fillStyle="#fff";g.font=`800 30px ${F}`;g.textAlign="center";g.fillText(String(k),140,1131);g.textAlign="left";
+  g.fillStyle="#1a1a1a";g.font=`700 34px ${F}`;g.fillText(`Parada ${k} de ${N} de la ruta`,190,1112);
+  g.fillStyle="#5f6368";g.font=`400 30px ${F}`;g.fillText(x.turno.startsWith("Entrada")?`Después sigue a SC01 · entrada ${x.turno.slice(8)}`:"Sale del centro SC01",190,1152)}
+ // pie
+ rr(50,1210,W-100,100,28,x.prop?"#e8eaf6":"#2d3277");g.fillStyle=x.prop?"#283593":"#ffffff";g.font=`700 36px ${F}`;
+ g.fillText(x.prop?"Ruta propuesta: te avisaremos si se aprueba":"Llega 10 minutos antes · el transporte no espera",90,1272);
+ return await new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(new Error("toBlob")),"image/png"));
 }
 
 // ---- ubicación ----
