@@ -131,6 +131,43 @@ form input:focus{border-color:var(--b);outline:none;box-shadow:0 0 0 3px #2d3277
 .rec{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px;margin-top:8px;cursor:pointer}
 .rec.main{border-color:var(--b);box-shadow:inset 0 0 0 1.5px var(--b)}.rec b{display:block}.rec small{color:var(--mute)}.rec .km{margin-left:auto;font-weight:800;white-space:nowrap}
 .ok{background:var(--ok);border-radius:12px;padding:12px 14px;margin:0 0 14px}
+/* turnos: entradas en azul, salidas en naranja */
+.tz{--k:#1565c0;--kl:#e3f0fd;--kb:#9cc3f0;--kt:#0b3d7a;margin:0 0 18px}
+.tz.sal{--k:#e8730c;--kl:#fff1e0;--kb:#f8be84;--kt:#7a3a00}
+.tz-hd{display:flex;align-items:center;gap:12px;background:var(--k);color:#fff;border-radius:16px 16px 0 0;padding:12px 16px}
+.tz-ic{flex:none;width:40px;height:40px;border-radius:50%;background:#ffffff33;display:grid;place-items:center}
+.tz-ic svg{width:22px;height:22px}
+.tz-hd b{display:block;font-size:18px;font-weight:800;line-height:1.15}
+.tz-hd small{display:block;font-size:14px;opacity:.92}
+.tz-ar{margin-left:auto;font-size:24px;font-weight:800}
+.tz-bd{border:2px solid var(--k);border-top:0;border-radius:0 0 16px 16px;padding:10px}
+.tz .opt{background:var(--kl);border-color:var(--kb);min-height:72px}
+.tz .opt b{font-size:24px;font-weight:800;color:var(--kt);letter-spacing:.5px}
+.tz .opt small{color:var(--kt);opacity:.85;font-weight:600}
+.tz .opt:hover{border-color:var(--k)}
+.tz .opt.sel{background:var(--k);border-color:var(--k);box-shadow:none}
+.tz .opt.sel b,.tz .opt.sel small{color:#fff;opacity:1}
+/* paso Ruta: mismo color que el turno elegido */
+.rt{--k:#1565c0;--kd:#1565c0;--kl:#e3f0fd;--kb:#9cc3f0;--kt:#0b3d7a}
+.rt.sal{--k:#e8730c;--kd:#c25e05;--kl:#fff1e0;--kb:#f8be84;--kt:#7a3a00}
+.rt-badge{display:inline-flex;align-items:center;gap:8px;background:var(--k);color:#fff;font-weight:800;font-size:15px;border-radius:999px;padding:6px 14px 6px 6px;margin:0 0 10px}
+.rt-badge i{width:28px;height:28px;border-radius:50%;background:#ffffff33;display:grid;place-items:center;font-style:normal}
+.rt-badge svg{width:17px;height:17px}
+.rt .hb{background:var(--kl);border:2px solid var(--kb)}
+.rt .hb label{display:flex;align-items:center;gap:8px;color:var(--kt);font-size:17px}
+.rt .hb label i{flex:none;width:30px;height:30px;border-radius:50%;background:var(--k);display:grid;place-items:center}
+.rt .hb label svg{width:17px;height:17px}
+.rt .hb input{border-color:var(--kb);background:#fff}
+.rt .hb input:focus{outline:none;border-color:var(--k);box-shadow:0 0 0 3px var(--kb)}
+.rt .hb .p{background:var(--kd)}
+.rt .hb .s{background:#ffe600;color:#0b3d7a;border:0!important}
+.rt.sal .hb .s{background:#2d3277;color:#fff}
+.rt .hb .meta{color:var(--kt)}
+.rt .hb .sub{color:var(--kt)}
+.rt .rec.main{border-color:var(--k);box-shadow:inset 0 0 0 1.5px var(--k)}
+.rt .chip{border-color:var(--kb);color:var(--kt);background:#fff}
+.rt .chip.sel{background:var(--kd);border-color:var(--kd);color:#fff}
+.tz .mine{display:inline-block;margin-top:4px;background:#fff;color:var(--kt);font-size:12px;font-weight:800;border-radius:999px;padding:2px 8px}
 </style>
 
 <div id="lb" role="dialog" aria-label="Foto de la parada"><button id="lbx" aria-label="Cerrar">✕</button><img id="lbi" alt=""><p id="lbt"></p></div>
@@ -228,19 +265,26 @@ $("back").onclick=()=>{if(S.step<=1){$("app").classList.remove("on");$("home").s
 $("start").onclick=()=>{$("home").style.display="none";$("app").classList.add("on");initMap();const last=store.get("sc01-ultimo");go(1);if(last)P.insertAdjacentHTML("afterbegin",`<p class="info">Ya te registraste en <b>${esc(last.parada)}</b> (${esc(last.ruta)}, ${esc(last.turno)}). Si cambias de parada, vuelve a registrarte.</p>`)};
 
 function stepShift(){
- const opt=c=>`<button class="opt ${S.code===c[0]?"sel":""}" data-c="${c[0]}"><span><b>${c[1].split(" ")[1]}</b><small>${DATA.SH[c[0]].length} rutas</small></span></button>`;
+ const mine=(store.get("sc01-ultimo")||{}).turno;
+ const opt=c=>`<button class="opt ${S.code===c[0]?"sel":""}" data-c="${c[0]}"><span><b>${c[1].split(" ")[1]}</b><small>${DATA.SH[c[0]].length} rutas</small>${mine===c[1]?`<span class="mine">Tu turno</span>`:""}</span></button>`;
+ const ic={E:`<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="3"/><path d="M3 11h18M7 17v2M17 17v2"/><circle cx="7.5" cy="14" r=".6" fill="#fff"/><circle cx="16.5" cy="14" r=".6" fill="#fff"/></svg>`,
+  S:`<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>`};
+ const block=(k,cls,t,sub,ar)=>`<section class="tz ${cls}" aria-label="${t}"><div class="tz-hd"><span class="tz-ic">${ic[k]}</span><span><b>${t}</b><small>${sub}</small></span><span class="tz-ar" aria-hidden="true">${ar}</span></div><div class="tz-bd grid">${SHIFTS.filter(s=>s[0][0]===k).map(opt).join("")}</div></section>`;
  P.innerHTML=`<h2>¿En qué turno trabajas?</h2><p class="meta">Elige si vas a entrar o a salir del centro y a qué hora.</p>
- <p class="sub">ENTRADAS · te recogen y te llevan a ${CENTRO}</p><div class="grid">${SHIFTS.filter(s=>s[0][0]==="E").map(opt).join("")}</div>
- <p class="sub">SALIDAS · te llevan de ${CENTRO} a tu parada</p><div class="grid">${SHIFTS.filter(s=>s[0][0]==="S").map(opt).join("")}</div>`;
+ ${block("E","ent","Entradas",`Te recogen y te llevan a ${CENTRO}`,"→")}
+ ${block("S","sal","Salidas",`Te llevan de ${CENTRO} a tu parada`,"←")}`;
  P.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{if(S.code!==b.dataset.c){S.code=b.dataset.c;S.R=build(S.code);S.r=S.s=S.mun=null;S.near=S.home?nearIn(S.R):null}go(2)});
 }
 
 function stepRoute(){
  const muns=[...new Set(S.R.flatMap(r=>r.m))].sort((a,b)=>a.localeCompare(b,"es"));
  const vis=S.R.filter(r=>!S.mun||r.m.includes(S.mun));
- P.innerHTML=`<h2>¿Qué ruta te queda?</h2><p class="meta">${label(S.code)} · filtra por municipio o usa tu ubicación.</p>
+ const ent=S.code[0]==="E";
+ const bic=ent?`<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="3"/><path d="M3 11h18M7 17v2M17 17v2"/></svg>`:`<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>`;
+ P.innerHTML=`<div class="rt ${ent?"ent":"sal"}"><span class="rt-badge"><i aria-hidden="true">${bic}</i>${label(S.code)} ${ent?"→ "+CENTRO:"← a tu parada"}</span>
+ <h2>¿Qué ruta te queda?</h2><p class="meta">Filtra por municipio o usa tu ubicación.</p>
  ${homeBox()}
- <div class="chips"><button class="chip ${S.mun?"":"sel"}" data-m="">Todos</button>${muns.map(m=>`<button class="chip ${S.mun===m?"sel":""}" data-m="${esc(m)}">${esc(m)}</button>`).join("")}</div>
+ <div class="chips"><button class="chip ${S.mun?"":"sel"}" data-m="">Todos</button>${muns.map(m=>`<button class="chip ${S.mun===m?"sel":""}" data-m="${esc(m)}">${esc(m)}</button>`).join("")}</div></div>
  <ul class="list">${vis.map(r=>`<li><button class="opt ${S.r===r.i?"sel":""}" data-r="${r.i}"><i class="bar" style="background:${r.c}"></i><span><b>${esc(r.n)}</b><small>${r.s.length} paradas · ${esc(r.m.join(", "))}</small></span>${r.prop?`<span class="tag" style="background:#e8eaf6;color:#283593">Propuesta</span>`:r.bad?`<span class="tag">Horario por confirmar</span>`:""}</button></li>`).join("")}</ul>`;
  P.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{S.mun=b.dataset.m||null;stepRoute();drawAll(S.R.filter(r=>!S.mun||r.m.includes(S.mun)))});
  P.querySelectorAll(".list .opt").forEach(b=>b.onclick=()=>pickRoute(+b.dataset.r));
@@ -373,7 +417,7 @@ function recos(){if(!S.home)return[];const out=[];SHIFTS.forEach(([c])=>{if(c===
 const km=d=>d<1?Math.round(d*1000)+" m":d.toFixed(1)+" km";
 function recoText(){return recos().map(o=>{const r=o.R[o.r],s=r.s[o.s];return `${label(o.code)}: ${r.n} - ${s.n} (${km(o.d)})`}).join(" | ")}
 function homeBox(){
- if(!S.home||S.homeOpen)return `<div class="hb"><label for="dir">📍 ¿Dónde vives?</label><input id="dir" type="text" autocomplete="street-address" placeholder="Calle y número, colonia, municipio" value="${esc(S.home?S.home.q:"")}">
+ if(!S.home||S.homeOpen)return `<div class="hb"><label for="dir"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></i>¿Dónde vives?</label><input id="dir" type="text" autocomplete="street-address" placeholder="Calle y número, colonia, municipio" value="${esc(S.home?S.home.q:"")}">
   <div class="row2b"><button class="p" id="dirgo">Buscar mi parada</button><button class="s" id="gps">Estoy en casa: usar mi ubicación</button></div>
   <p class="meta" style="margin:10px 0 0;font-size:14px" id="dirmsg">Usamos tu domicilio para recomendarte la parada más cercana y planear mejores rutas. Se guarda con tu registro.</p></div>`;
  const n=S.near,r=n&&S.R[n.r],s=r&&r.s[n.s],rs=recos();
